@@ -1,0 +1,1522 @@
+{
+  "hsk_version": "3.0",
+  "models": {
+    "source": "Systran/faster-whisper-small@536b0662742c02347bc0e980a01041f333bce120",
+    "clips": "mobiuslabsgmbh/faster-whisper-large-v3-turbo@0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf"
+  },
+  "human_listening_review": false,
+  "clips": [
+    {
+      "id": "HSK3_L1_H124169Z_Q05_T01",
+      "source_first_pass_text": "很高兴。",
+      "clip_second_pass_text": "很高兴。",
+      "match": true,
+      "pcm_sha256": "341c8c7d136fd4e3ecaa8091d7bef8229289a7bc799851f86eaf42855cd2fc9b",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.84,
+          "word": "很",
+          "probability": 0.9245463609695435
+        },
+        {
+          "start": 0.84,
+          "end": 1.18,
+          "word": "高",
+          "probability": 0.9992996454238892
+        },
+        {
+          "start": 1.18,
+          "end": 1.6,
+          "word": "兴。",
+          "probability": 0.9658449292182922
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q06_T01",
+      "source_first_pass_text": "你家有几口人?",
+      "clip_second_pass_text": "你家有几口人?",
+      "match": true,
+      "pcm_sha256": "106fb8a15a1643fbc71aa3fcb93688fb7733094f3e8492234b1672eab7f8df80",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.36,
+          "word": "你",
+          "probability": 0.8933497071266174
+        },
+        {
+          "start": 0.36,
+          "end": 0.76,
+          "word": "家",
+          "probability": 0.9903160929679871
+        },
+        {
+          "start": 0.76,
+          "end": 1.28,
+          "word": "有",
+          "probability": 0.9615060687065125
+        },
+        {
+          "start": 1.28,
+          "end": 1.78,
+          "word": "几",
+          "probability": 0.8461190164089203
+        },
+        {
+          "start": 1.78,
+          "end": 1.98,
+          "word": "口",
+          "probability": 0.9897174835205078
+        },
+        {
+          "start": 1.98,
+          "end": 2.34,
+          "word": "人?",
+          "probability": 0.9940575361251831
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q08_T01",
+      "source_first_pass_text": "你会开车吗?",
+      "clip_second_pass_text": "你会开车吗?",
+      "match": true,
+      "pcm_sha256": "ed4fd9941fe59d3946cdb11c9f46457a89ac098c15a55e5c75ff723ee3dbb19d",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.46,
+          "word": "你",
+          "probability": 0.9518469572067261
+        },
+        {
+          "start": 0.46,
+          "end": 0.88,
+          "word": "会",
+          "probability": 0.9421659111976624
+        },
+        {
+          "start": 0.88,
+          "end": 1.3,
+          "word": "开",
+          "probability": 0.9947062134742737
+        },
+        {
+          "start": 1.3,
+          "end": 1.74,
+          "word": "车",
+          "probability": 0.9993025660514832
+        },
+        {
+          "start": 1.74,
+          "end": 1.98,
+          "word": "吗?",
+          "probability": 0.9762577414512634
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q09_T01",
+      "source_first_pass_text": "儿子在做什么呢?",
+      "clip_second_pass_text": "儿子在做什么呢?",
+      "match": true,
+      "pcm_sha256": "bdae91d539f46846c39dd29351f1557c08ba410ca8f6df0dc14d21937d45f37c",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "word": "儿",
+          "probability": 0.6104849576950073
+        },
+        {
+          "start": 0.4,
+          "end": 0.74,
+          "word": "子",
+          "probability": 0.9992037415504456
+        },
+        {
+          "start": 0.74,
+          "end": 1.22,
+          "word": "在",
+          "probability": 0.9537478089332581
+        },
+        {
+          "start": 1.22,
+          "end": 1.46,
+          "word": "做",
+          "probability": 0.9952812790870667
+        },
+        {
+          "start": 1.46,
+          "end": 1.92,
+          "word": "什么",
+          "probability": 0.9786876440048218
+        },
+        {
+          "start": 1.92,
+          "end": 2.16,
+          "word": "呢?",
+          "probability": 0.9542281031608582
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q10_T01",
+      "source_first_pass_text": "这个汉字怎么读?",
+      "clip_second_pass_text": "这个汉字怎么读?",
+      "match": true,
+      "pcm_sha256": "227801f4647dca552552c7e491e22bdb0646e1c1750483002efea79a5f5c0f00",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.66,
+          "word": "这个",
+          "probability": 0.6802508234977722
+        },
+        {
+          "start": 0.66,
+          "end": 1.12,
+          "word": "汉",
+          "probability": 0.9933699667453766
+        },
+        {
+          "start": 1.12,
+          "end": 1.5,
+          "word": "字",
+          "probability": 0.9977830052375793
+        },
+        {
+          "start": 1.5,
+          "end": 2.04,
+          "word": "怎么",
+          "probability": 0.956721305847168
+        },
+        {
+          "start": 2.04,
+          "end": 2.54,
+          "word": "读?",
+          "probability": 0.9990097284317017
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q11_T01",
+      "source_first_pass_text": "这家超市的东西很便宜。",
+      "clip_second_pass_text": "这家超市的东西很便宜。",
+      "match": true,
+      "pcm_sha256": "2451a5aa4606ad708eac68ef3ca8698364a3c3e252801f4d6ff3f784a8142cf3",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.32,
+          "word": "这",
+          "probability": 0.8438478708267212
+        },
+        {
+          "start": 0.32,
+          "end": 0.64,
+          "word": "家",
+          "probability": 0.9919372797012329
+        },
+        {
+          "start": 0.64,
+          "end": 0.94,
+          "word": "超",
+          "probability": 0.9941110014915466
+        },
+        {
+          "start": 0.94,
+          "end": 1.32,
+          "word": "市",
+          "probability": 0.9995099306106567
+        },
+        {
+          "start": 1.32,
+          "end": 1.52,
+          "word": "的",
+          "probability": 0.9943844079971313
+        },
+        {
+          "start": 1.52,
+          "end": 1.78,
+          "word": "东",
+          "probability": 0.9979750514030457
+        },
+        {
+          "start": 1.78,
+          "end": 2.2,
+          "word": "西",
+          "probability": 0.9979037046432495
+        },
+        {
+          "start": 2.2,
+          "end": 2.72,
+          "word": "很",
+          "probability": 0.9581711292266846
+        },
+        {
+          "start": 2.72,
+          "end": 2.96,
+          "word": "便",
+          "probability": 0.9989719390869141
+        },
+        {
+          "start": 2.96,
+          "end": 3.42,
+          "word": "宜。",
+          "probability": 0.9997187852859497
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q11_T02",
+      "source_first_pass_text": "对,东西也很多。",
+      "clip_second_pass_text": "对,东西也很多。",
+      "match": true,
+      "pcm_sha256": "4bc8fdaad7cf54265989a5710102db4b529f29e23c2a2eb77967de9a8ea9a416",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.38,
+          "word": "对,",
+          "probability": 0.2447516769170761
+        },
+        {
+          "start": 0.66,
+          "end": 1.06,
+          "word": "东",
+          "probability": 0.9594964385032654
+        },
+        {
+          "start": 1.06,
+          "end": 1.42,
+          "word": "西",
+          "probability": 0.9970067143440247
+        },
+        {
+          "start": 1.42,
+          "end": 1.8,
+          "word": "也",
+          "probability": 0.9933452606201172
+        },
+        {
+          "start": 1.8,
+          "end": 2.34,
+          "word": "很多。",
+          "probability": 0.9941457509994507
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q12_T02",
+      "source_first_pass_text": "我还想睡呢,我们今天不上课。",
+      "clip_second_pass_text": "我还想睡呢,我们今天不上课。",
+      "match": true,
+      "pcm_sha256": "b36da1602f8f6575e5616d1f58d41e7714c55a27c58bc4b27cf3c3556537d551",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.44,
+          "word": "我",
+          "probability": 0.9325540661811829
+        },
+        {
+          "start": 0.44,
+          "end": 0.68,
+          "word": "还",
+          "probability": 0.8853906393051147
+        },
+        {
+          "start": 0.68,
+          "end": 0.96,
+          "word": "想",
+          "probability": 0.9984346032142639
+        },
+        {
+          "start": 0.96,
+          "end": 1.32,
+          "word": "睡",
+          "probability": 0.9994038343429565
+        },
+        {
+          "start": 1.32,
+          "end": 1.64,
+          "word": "呢,",
+          "probability": 0.9663099050521851
+        },
+        {
+          "start": 2.16,
+          "end": 2.66,
+          "word": "我们",
+          "probability": 0.7577198147773743
+        },
+        {
+          "start": 2.66,
+          "end": 3.32,
+          "word": "今天",
+          "probability": 0.995725154876709
+        },
+        {
+          "start": 3.32,
+          "end": 3.76,
+          "word": "不",
+          "probability": 0.9956396818161011
+        },
+        {
+          "start": 3.76,
+          "end": 4.0,
+          "word": "上",
+          "probability": 0.9996883869171143
+        },
+        {
+          "start": 4.0,
+          "end": 4.4,
+          "word": "课。",
+          "probability": 0.9990322291851044
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q13_T01",
+      "source_first_pass_text": "你喜欢吗?",
+      "clip_second_pass_text": "你喜欢吗?",
+      "match": true,
+      "pcm_sha256": "188e67646ea5277528d8295f2a8fd9e30f4872b5a8a83b6992b464f6dc670025",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.38,
+          "word": "你",
+          "probability": 0.9432972073554993
+        },
+        {
+          "start": 0.38,
+          "end": 0.86,
+          "word": "喜欢",
+          "probability": 0.9506095051765442
+        },
+        {
+          "start": 0.86,
+          "end": 1.2,
+          "word": "吗?",
+          "probability": 0.9933977127075195
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q13_T02",
+      "source_first_pass_text": "喜欢,谢谢。",
+      "clip_second_pass_text": "喜欢,谢谢。",
+      "match": true,
+      "pcm_sha256": "5e249b860935a4b1b41d7ac73bf31befe501e0e741d45c713b254fb2a3470f30",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.58,
+          "word": "喜欢,",
+          "probability": 0.9187065958976746
+        },
+        {
+          "start": 1.0,
+          "end": 1.38,
+          "word": "谢谢。",
+          "probability": 0.9981247782707214
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q14_T01",
+      "source_first_pass_text": "看 这里有一只猫",
+      "clip_second_pass_text": "看,这里有一只猫。",
+      "match": true,
+      "pcm_sha256": "d7a225f29ecd858318bdef0393a18a29f4bfab7cfd59ad64e15c3b8254bbf51e",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "word": "看,",
+          "probability": 0.9868698716163635
+        },
+        {
+          "start": 0.76,
+          "end": 1.44,
+          "word": "这里",
+          "probability": 0.997170627117157
+        },
+        {
+          "start": 1.44,
+          "end": 2.36,
+          "word": "有一",
+          "probability": 0.9989325404167175
+        },
+        {
+          "start": 2.36,
+          "end": 2.64,
+          "word": "只",
+          "probability": 0.999288022518158
+        },
+        {
+          "start": 2.64,
+          "end": 3.0,
+          "word": "猫。",
+          "probability": 0.9996527433395386
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q15_T01",
+      "source_first_pass_text": "老师 我有一个问题",
+      "clip_second_pass_text": "老师,我有一个问题。",
+      "match": true,
+      "pcm_sha256": "e87aaa0495081d5c98337c094bc7be4dacf4c89428c327cf41f3fc71fe6a4d0a",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.36,
+          "word": "老",
+          "probability": 0.47673723101615906
+        },
+        {
+          "start": 0.36,
+          "end": 0.7,
+          "word": "师,",
+          "probability": 0.9938036203384399
+        },
+        {
+          "start": 0.96,
+          "end": 1.68,
+          "word": "我有",
+          "probability": 0.9735931158065796
+        },
+        {
+          "start": 1.68,
+          "end": 2.04,
+          "word": "一个",
+          "probability": 0.9967106580734253
+        },
+        {
+          "start": 2.04,
+          "end": 2.52,
+          "word": "问题。",
+          "probability": 0.9991668462753296
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q15_T02",
+      "source_first_pass_text": "好的 你请说",
+      "clip_second_pass_text": "好的,你请说。",
+      "match": true,
+      "pcm_sha256": "c9036c73d413d91004044d5cc6289d4c2795d2a956db8c8c7bcb042e7e9f669a",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.52,
+          "word": "好的,",
+          "probability": 0.97041916847229
+        },
+        {
+          "start": 0.78,
+          "end": 1.14,
+          "word": "你",
+          "probability": 0.9274681210517883
+        },
+        {
+          "start": 1.14,
+          "end": 1.4,
+          "word": "请",
+          "probability": 0.6217496991157532
+        },
+        {
+          "start": 1.4,
+          "end": 1.7,
+          "word": "说。",
+          "probability": 0.9890178442001343
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q18_T01",
+      "source_first_pass_text": "这件衣服不好看",
+      "clip_second_pass_text": "这件衣服不好看。",
+      "match": true,
+      "pcm_sha256": "4b978dddde4255bb236fc140a922dc2ae4a6787ca8ae978b94935c530f40aecc",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.44,
+          "word": "这",
+          "probability": 0.4339533746242523
+        },
+        {
+          "start": 0.44,
+          "end": 0.64,
+          "word": "件",
+          "probability": 0.9972260594367981
+        },
+        {
+          "start": 0.64,
+          "end": 1.14,
+          "word": "衣",
+          "probability": 0.9995852708816528
+        },
+        {
+          "start": 1.14,
+          "end": 1.32,
+          "word": "服",
+          "probability": 0.9997597336769104
+        },
+        {
+          "start": 1.32,
+          "end": 1.94,
+          "word": "不好",
+          "probability": 0.9611018896102905
+        },
+        {
+          "start": 1.94,
+          "end": 2.38,
+          "word": "看。",
+          "probability": 0.9998168349266052
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q19_T01",
+      "source_first_pass_text": "那家饺子店在学校里边。",
+      "clip_second_pass_text": "那家饺子店在学校里边。",
+      "match": true,
+      "pcm_sha256": "8cced0782f5bebb792291ee8791a977c2e66d8290d9e31683435810a1f9673b3",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "word": "那",
+          "probability": 0.9123339653015137
+        },
+        {
+          "start": 0.4,
+          "end": 0.72,
+          "word": "家",
+          "probability": 0.9963973164558411
+        },
+        {
+          "start": 0.72,
+          "end": 1.12,
+          "word": "饺",
+          "probability": 0.9815662205219269
+        },
+        {
+          "start": 1.12,
+          "end": 1.3,
+          "word": "子",
+          "probability": 0.9997809529304504
+        },
+        {
+          "start": 1.3,
+          "end": 1.54,
+          "word": "店",
+          "probability": 0.9943922162055969
+        },
+        {
+          "start": 1.54,
+          "end": 2.16,
+          "word": "在",
+          "probability": 0.8610356450080872
+        },
+        {
+          "start": 2.16,
+          "end": 2.52,
+          "word": "学",
+          "probability": 0.9940096139907837
+        },
+        {
+          "start": 2.52,
+          "end": 2.92,
+          "word": "校",
+          "probability": 0.9995750784873962
+        },
+        {
+          "start": 2.92,
+          "end": 3.16,
+          "word": "里",
+          "probability": 0.9963691234588623
+        },
+        {
+          "start": 3.16,
+          "end": 3.5,
+          "word": "边。",
+          "probability": 0.9754306674003601
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q03_T01",
+      "source_first_pass_text": "弟弟的个子比去年高了不少。",
+      "clip_second_pass_text": "弟弟的个子比去年高了不少。",
+      "match": true,
+      "pcm_sha256": "160e9d1214587d4a1fbad9154a684b07e9632c3624d8a89a3e0734617ce22d3a",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.36,
+          "word": "弟",
+          "probability": 0.9370790719985962
+        },
+        {
+          "start": 0.36,
+          "end": 0.68,
+          "word": "弟",
+          "probability": 0.9981369972229004
+        },
+        {
+          "start": 0.68,
+          "end": 0.86,
+          "word": "的",
+          "probability": 0.9954881072044373
+        },
+        {
+          "start": 0.86,
+          "end": 1.04,
+          "word": "个",
+          "probability": 0.9576070308685303
+        },
+        {
+          "start": 1.04,
+          "end": 1.48,
+          "word": "子",
+          "probability": 0.9968024492263794
+        },
+        {
+          "start": 1.48,
+          "end": 1.94,
+          "word": "比",
+          "probability": 0.9716494083404541
+        },
+        {
+          "start": 1.94,
+          "end": 2.3,
+          "word": "去",
+          "probability": 0.9988645315170288
+        },
+        {
+          "start": 2.3,
+          "end": 2.74,
+          "word": "年",
+          "probability": 0.9995033740997314
+        },
+        {
+          "start": 2.74,
+          "end": 3.08,
+          "word": "高",
+          "probability": 0.9986463189125061
+        },
+        {
+          "start": 3.08,
+          "end": 3.26,
+          "word": "了",
+          "probability": 0.9993385672569275
+        },
+        {
+          "start": 3.26,
+          "end": 3.46,
+          "word": "不",
+          "probability": 0.9990894794464111
+        },
+        {
+          "start": 3.46,
+          "end": 3.78,
+          "word": "少。",
+          "probability": 0.9997056126594543
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q05_T01",
+      "source_first_pass_text": "这是您的东西,请拿好。",
+      "clip_second_pass_text": "这是您的东西,请拿好。",
+      "match": true,
+      "pcm_sha256": "0cfcaf357d81a010f18d6b28fe13d14b7f9fc8ce32c34e365bb4c567aeabb35b",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.52,
+          "word": "这是",
+          "probability": 0.655350923538208
+        },
+        {
+          "start": 0.52,
+          "end": 0.96,
+          "word": "您",
+          "probability": 0.9951494336128235
+        },
+        {
+          "start": 0.96,
+          "end": 1.2,
+          "word": "的",
+          "probability": 0.9984064698219299
+        },
+        {
+          "start": 1.2,
+          "end": 1.46,
+          "word": "东",
+          "probability": 0.9983996748924255
+        },
+        {
+          "start": 1.46,
+          "end": 1.8,
+          "word": "西,",
+          "probability": 0.999445378780365
+        },
+        {
+          "start": 2.0,
+          "end": 2.28,
+          "word": "请",
+          "probability": 0.9796277284622192
+        },
+        {
+          "start": 2.28,
+          "end": 2.54,
+          "word": "拿",
+          "probability": 0.9985200762748718
+        },
+        {
+          "start": 2.54,
+          "end": 2.9,
+          "word": "好。",
+          "probability": 0.9999256134033203
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q06_T01",
+      "source_first_pass_text": "你在笑什么呢?",
+      "clip_second_pass_text": "你在笑什么呢?",
+      "match": true,
+      "pcm_sha256": "40b318fd9925c8a8b034632d7e7580d0322b5699d5ff1ac54d1c0094856b3ba2",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.54,
+          "word": "你在",
+          "probability": 0.9870851635932922
+        },
+        {
+          "start": 0.54,
+          "end": 0.92,
+          "word": "笑",
+          "probability": 0.9982781410217285
+        },
+        {
+          "start": 0.92,
+          "end": 1.36,
+          "word": "什么",
+          "probability": 0.9916114211082458
+        },
+        {
+          "start": 1.36,
+          "end": 1.6,
+          "word": "呢?",
+          "probability": 0.9994795918464661
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q06_T02",
+      "source_first_pass_text": "电视上的这个人太有意思了。",
+      "clip_second_pass_text": "电视上的这个人太有意思了。",
+      "match": true,
+      "pcm_sha256": "de95cceda811a4d0646cb03bcb863a2bc84533093c41b63ca19ef4dbdcc9f3f6",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.32,
+          "word": "电",
+          "probability": 0.8417712450027466
+        },
+        {
+          "start": 0.32,
+          "end": 0.62,
+          "word": "视",
+          "probability": 0.999152421951294
+        },
+        {
+          "start": 0.62,
+          "end": 0.88,
+          "word": "上",
+          "probability": 0.9906672835350037
+        },
+        {
+          "start": 0.88,
+          "end": 1.08,
+          "word": "的",
+          "probability": 0.9878790974617004
+        },
+        {
+          "start": 1.08,
+          "end": 1.4,
+          "word": "这个",
+          "probability": 0.9588193893432617
+        },
+        {
+          "start": 1.4,
+          "end": 1.76,
+          "word": "人",
+          "probability": 0.9985748529434204
+        },
+        {
+          "start": 1.76,
+          "end": 2.16,
+          "word": "太",
+          "probability": 0.8040965795516968
+        },
+        {
+          "start": 2.16,
+          "end": 2.5,
+          "word": "有",
+          "probability": 0.9986722469329834
+        },
+        {
+          "start": 2.5,
+          "end": 2.86,
+          "word": "意思",
+          "probability": 0.9991915822029114
+        },
+        {
+          "start": 2.86,
+          "end": 3.18,
+          "word": "了。",
+          "probability": 0.8442366719245911
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q07_T02",
+      "source_first_pass_text": "谢谢,我自己来吧。",
+      "clip_second_pass_text": "谢谢,我自己来吧。",
+      "match": true,
+      "pcm_sha256": "0ec4468ee4205fab016545823e38dcb9dbab1578f9ddfce9a51160782951cc81",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.46,
+          "word": "谢谢,",
+          "probability": 0.4689083993434906
+        },
+        {
+          "start": 0.84,
+          "end": 1.26,
+          "word": "我",
+          "probability": 0.9570932984352112
+        },
+        {
+          "start": 1.26,
+          "end": 1.64,
+          "word": "自己",
+          "probability": 0.9951289892196655
+        },
+        {
+          "start": 1.64,
+          "end": 1.96,
+          "word": "来",
+          "probability": 0.996323823928833
+        },
+        {
+          "start": 1.96,
+          "end": 2.18,
+          "word": "吧。",
+          "probability": 0.9986305236816406
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q08_T01",
+      "source_first_pass_text": "我走了,再见。",
+      "clip_second_pass_text": "我走了,再见。",
+      "match": true,
+      "pcm_sha256": "c24dc6ed593c214ed27a08839f065bdbc9102e57d8b60ac6186e0147b63a9d1e",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.42,
+          "word": "我",
+          "probability": 0.9284421801567078
+        },
+        {
+          "start": 0.42,
+          "end": 0.9,
+          "word": "走了,",
+          "probability": 0.995864987373352
+        },
+        {
+          "start": 1.22,
+          "end": 1.74,
+          "word": "再见。",
+          "probability": 0.07666298747062683
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q09_T01",
+      "source_first_pass_text": "头还疼吗?去看医生吧。",
+      "clip_second_pass_text": "头还疼吗?去看医生吧。",
+      "match": true,
+      "pcm_sha256": "3ccd7b7ba99cff8c4cb2c68d8b2dfbfedb4b7619c24098e9aff096f9ca161750",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.72,
+          "word": "头",
+          "probability": 0.7746171355247498
+        },
+        {
+          "start": 0.72,
+          "end": 1.02,
+          "word": "还",
+          "probability": 0.9801486134529114
+        },
+        {
+          "start": 1.02,
+          "end": 1.36,
+          "word": "疼",
+          "probability": 0.9982838332653046
+        },
+        {
+          "start": 1.36,
+          "end": 1.64,
+          "word": "吗?",
+          "probability": 0.9503453373908997
+        },
+        {
+          "start": 2.12,
+          "end": 2.3,
+          "word": "去",
+          "probability": 0.9529309272766113
+        },
+        {
+          "start": 2.3,
+          "end": 2.56,
+          "word": "看",
+          "probability": 0.9978675842285156
+        },
+        {
+          "start": 2.56,
+          "end": 2.82,
+          "word": "医",
+          "probability": 0.9987046122550964
+        },
+        {
+          "start": 2.82,
+          "end": 3.02,
+          "word": "生",
+          "probability": 0.9995985627174377
+        },
+        {
+          "start": 3.02,
+          "end": 3.24,
+          "word": "吧。",
+          "probability": 0.9978317618370056
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q11_T01",
+      "source_first_pass_text": "这些花送给你,希望你喜欢。",
+      "clip_second_pass_text": "这些花送给你,希望你喜欢。",
+      "match": true,
+      "pcm_sha256": "9b9c9952d0c5fef0a7c44c4d90c6e588f47be8070c46f2a86e04f7724b71967a",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.26,
+          "word": "这",
+          "probability": 0.7559741139411926
+        },
+        {
+          "start": 0.26,
+          "end": 0.54,
+          "word": "些",
+          "probability": 0.9992067217826843
+        },
+        {
+          "start": 0.54,
+          "end": 0.86,
+          "word": "花",
+          "probability": 0.9948523640632629
+        },
+        {
+          "start": 0.86,
+          "end": 1.24,
+          "word": "送",
+          "probability": 0.9519937634468079
+        },
+        {
+          "start": 1.24,
+          "end": 1.54,
+          "word": "给",
+          "probability": 0.9972512125968933
+        },
+        {
+          "start": 1.54,
+          "end": 1.9,
+          "word": "你,",
+          "probability": 0.9881699085235596
+        },
+        {
+          "start": 2.04,
+          "end": 2.66,
+          "word": "希望",
+          "probability": 0.9638529419898987
+        },
+        {
+          "start": 2.66,
+          "end": 2.92,
+          "word": "你",
+          "probability": 0.991866409778595
+        },
+        {
+          "start": 2.92,
+          "end": 3.36,
+          "word": "喜欢。",
+          "probability": 0.9980205297470093
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q11_T02",
+      "source_first_pass_text": "你真好,我很喜欢。",
+      "clip_second_pass_text": "你真好,我很喜欢。",
+      "match": true,
+      "pcm_sha256": "2aa96dcfbe3d91328ffd95b31f57debda70b460671760ebcd2cb27c552183255",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.3,
+          "word": "你",
+          "probability": 0.9523526430130005
+        },
+        {
+          "start": 0.3,
+          "end": 0.5,
+          "word": "真",
+          "probability": 0.9984990358352661
+        },
+        {
+          "start": 0.5,
+          "end": 0.96,
+          "word": "好,",
+          "probability": 0.9998897314071655
+        },
+        {
+          "start": 1.18,
+          "end": 1.68,
+          "word": "我很",
+          "probability": 0.9983466863632202
+        },
+        {
+          "start": 1.68,
+          "end": 2.22,
+          "word": "喜欢。",
+          "probability": 0.998136043548584
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q12_T01",
+      "source_first_pass_text": "要不要喝杯咖啡?",
+      "clip_second_pass_text": "要不要喝杯咖啡?",
+      "match": true,
+      "pcm_sha256": "6ba228aef06338dd5ee89ae0cf98069fda3a71f0c6b22739a8e8ebf1c29f1b72",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.32,
+          "word": "要",
+          "probability": 0.9660813212394714
+        },
+        {
+          "start": 0.32,
+          "end": 0.64,
+          "word": "不要",
+          "probability": 0.9981070756912231
+        },
+        {
+          "start": 0.64,
+          "end": 1.06,
+          "word": "喝",
+          "probability": 0.9876333475112915
+        },
+        {
+          "start": 1.06,
+          "end": 1.28,
+          "word": "杯",
+          "probability": 0.9969858527183533
+        },
+        {
+          "start": 1.28,
+          "end": 1.72,
+          "word": "咖",
+          "probability": 0.9989249408245087
+        },
+        {
+          "start": 1.72,
+          "end": 1.94,
+          "word": "啡?",
+          "probability": 0.9986269772052765
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q12_T02",
+      "source_first_pass_text": "我早上已经喝过了,现在不喝了。",
+      "clip_second_pass_text": "我早上已经喝过了,现在不喝了。",
+      "match": true,
+      "pcm_sha256": "b0790f36efadd9704a49f5bca160195ae467cd397f3e29a057ca502379b05a05",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.44,
+          "word": "我",
+          "probability": 0.9847261309623718
+        },
+        {
+          "start": 0.44,
+          "end": 0.74,
+          "word": "早",
+          "probability": 0.9996732473373413
+        },
+        {
+          "start": 0.74,
+          "end": 1.1,
+          "word": "上",
+          "probability": 0.9992654919624329
+        },
+        {
+          "start": 1.1,
+          "end": 1.56,
+          "word": "已经",
+          "probability": 0.9260128736495972
+        },
+        {
+          "start": 1.56,
+          "end": 1.92,
+          "word": "喝",
+          "probability": 0.9974220991134644
+        },
+        {
+          "start": 1.92,
+          "end": 2.2,
+          "word": "过",
+          "probability": 0.9977770447731018
+        },
+        {
+          "start": 2.2,
+          "end": 2.52,
+          "word": "了,",
+          "probability": 0.992745041847229
+        },
+        {
+          "start": 2.82,
+          "end": 3.26,
+          "word": "现在",
+          "probability": 0.9767621159553528
+        },
+        {
+          "start": 3.26,
+          "end": 3.62,
+          "word": "不",
+          "probability": 0.9950606226921082
+        },
+        {
+          "start": 3.62,
+          "end": 3.9,
+          "word": "喝",
+          "probability": 0.9990142583847046
+        },
+        {
+          "start": 3.9,
+          "end": 4.12,
+          "word": "了。",
+          "probability": 0.9921407103538513
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q13_T01",
+      "source_first_pass_text": "妈妈,我不想穿这么多衣服。",
+      "clip_second_pass_text": "妈妈,我不想穿这么多衣服。",
+      "match": true,
+      "pcm_sha256": "8d767cb0258b44ee7b62f7153fe5211b9f3a805ed3e13b3e0ee15e2321644c39",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.34,
+          "word": "妈",
+          "probability": 0.7102146744728088
+        },
+        {
+          "start": 0.34,
+          "end": 0.6,
+          "word": "妈,",
+          "probability": 0.9959326386451721
+        },
+        {
+          "start": 0.86,
+          "end": 1.48,
+          "word": "我不",
+          "probability": 0.9393777847290039
+        },
+        {
+          "start": 1.48,
+          "end": 1.82,
+          "word": "想",
+          "probability": 0.9983466863632202
+        },
+        {
+          "start": 1.82,
+          "end": 2.2,
+          "word": "穿",
+          "probability": 0.9972076117992401
+        },
+        {
+          "start": 2.2,
+          "end": 2.56,
+          "word": "这么",
+          "probability": 0.9689338803291321
+        },
+        {
+          "start": 2.56,
+          "end": 2.88,
+          "word": "多",
+          "probability": 0.9994086027145386
+        },
+        {
+          "start": 2.88,
+          "end": 3.24,
+          "word": "衣",
+          "probability": 0.9950858354568481
+        },
+        {
+          "start": 3.24,
+          "end": 3.42,
+          "word": "服。",
+          "probability": 0.998717188835144
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q13_T02",
+      "source_first_pass_text": "今天外面很冷,要多穿点。",
+      "clip_second_pass_text": "今天外面很冷,要多穿点。",
+      "match": true,
+      "pcm_sha256": "320b76d62ba040af2c6b237731b721c9818b2c11f105d939f637cee8a97b4dc1",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.52,
+          "word": "今天",
+          "probability": 0.9809556603431702
+        },
+        {
+          "start": 0.52,
+          "end": 0.84,
+          "word": "外",
+          "probability": 0.9981458187103271
+        },
+        {
+          "start": 0.84,
+          "end": 1.1,
+          "word": "面",
+          "probability": 0.9997691512107849
+        },
+        {
+          "start": 1.1,
+          "end": 1.38,
+          "word": "很",
+          "probability": 0.9987812638282776
+        },
+        {
+          "start": 1.38,
+          "end": 1.76,
+          "word": "冷,",
+          "probability": 0.9998965263366699
+        },
+        {
+          "start": 2.12,
+          "end": 2.38,
+          "word": "要",
+          "probability": 0.9870443940162659
+        },
+        {
+          "start": 2.38,
+          "end": 2.66,
+          "word": "多",
+          "probability": 0.9995909333229065
+        },
+        {
+          "start": 2.66,
+          "end": 3.0,
+          "word": "穿",
+          "probability": 0.9959505200386047
+        },
+        {
+          "start": 3.0,
+          "end": 3.18,
+          "word": "点。",
+          "probability": 0.9837744235992432
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q15_T01",
+      "source_first_pass_text": "你在本子上画了什么?",
+      "clip_second_pass_text": "你在本子上画了什么?",
+      "match": true,
+      "pcm_sha256": "a18f097597d9e79bd64f2e26f346967cfe63b39d797c61d6de79d43516e92207",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.52,
+          "word": "你在",
+          "probability": 0.9732058048248291
+        },
+        {
+          "start": 0.52,
+          "end": 0.9,
+          "word": "本",
+          "probability": 0.9813873767852783
+        },
+        {
+          "start": 0.9,
+          "end": 1.14,
+          "word": "子",
+          "probability": 0.9776275157928467
+        },
+        {
+          "start": 1.14,
+          "end": 1.46,
+          "word": "上",
+          "probability": 0.994899570941925
+        },
+        {
+          "start": 1.46,
+          "end": 1.88,
+          "word": "画",
+          "probability": 0.8522960543632507
+        },
+        {
+          "start": 1.88,
+          "end": 2.1,
+          "word": "了",
+          "probability": 0.9928926229476929
+        },
+        {
+          "start": 2.1,
+          "end": 2.38,
+          "word": "什么?",
+          "probability": 0.9738917946815491
+        }
+      ],
+      "human_listening_review": false
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q16_T02",
+      "source_first_pass_text": "还是坐地铁吧,比公交车快。",
+      "clip_second_pass_text": "还是坐地铁吧,比公交车快。",
+      "match": true,
+      "pcm_sha256": "1968d9a9d864f03733864d1e6eac3625e347ce9c20588348537254a5c5b3fa82",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.64,
+          "word": "还是",
+          "probability": 0.9709970951080322
+        },
+        {
+          "start": 0.64,
+          "end": 1.02,
+          "word": "坐",
+          "probability": 0.9948288798332214
+        },
+        {
+          "start": 1.02,
+          "end": 1.22,
+          "word": "地",
+          "probability": 0.9996022582054138
+        },
+        {
+          "start": 1.22,
+          "end": 1.52,
+          "word": "铁",
+          "probability": 0.9979202548662821
+        },
+        {
+          "start": 1.52,
+          "end": 1.82,
+          "word": "吧,",
+          "probability": 0.9986453652381897
+        },
+        {
+          "start": 2.2,
+          "end": 2.34,
+          "word": "比",
+          "probability": 0.9933192729949951
+        },
+        {
+          "start": 2.34,
+          "end": 2.56,
+          "word": "公",
+          "probability": 0.9977573752403259
+        },
+        {
+          "start": 2.56,
+          "end": 2.8,
+          "word": "交",
+          "probability": 0.9972768425941467
+        },
+        {
+          "start": 2.8,
+          "end": 3.08,
+          "word": "车",
+          "probability": 0.9994527995586395
+        },
+        {
+          "start": 3.08,
+          "end": 3.34,
+          "word": "快。",
+          "probability": 0.9997592568397522
+        }
+      ],
+      "human_listening_review": false
+    }
+  ]
+}

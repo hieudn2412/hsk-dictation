@@ -1,0 +1,4 @@
+# Base configuration selects the reviewed HSK 3.0 dataset.
+# Keeping an explicit profile allows --spring.profiles.active=hsk3 as well.
+app:
+  dataset-name: HSK 3.0

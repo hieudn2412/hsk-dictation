@@ -1,0 +1,703 @@
+{
+  "schema_version": 2,
+  "hsk_version": "3.0",
+  "source_url": "https://www.chinesetest.cn/",
+  "source_files": {
+    "hsk1.pdf": {
+      "member": "HSK/HSK（一级）样卷.pdf",
+      "sha256": "690eb60e10610788fa32066c9fd5627f0896a7229ed0c62c825d2ec5f63c805f",
+      "bytes": 463625
+    },
+    "hsk1-answers.pdf": {
+      "member": "HSK/HSK（一级）样卷答案.pdf",
+      "sha256": "5f470826e20a38063eaca66c6efeecacc2b771540e069fc0ff6955276f543a8b",
+      "bytes": 71337
+    },
+    "hsk1.mp3": {
+      "member": "HSK/音频/HSK（一级）样卷.mp3",
+      "sha256": "b9edaab5fb2b37e89a0ea45809812a3fc82f5a3ea6ed9d201f1f2f1a5f7fb487",
+      "bytes": 12713601
+    },
+    "hsk2.pdf": {
+      "member": "HSK/HSK（二级）样卷.pdf",
+      "sha256": "920396379b9795c1b5aadb3820ec74e3e606a49d1444043394e7475a35b4bf9c",
+      "bytes": 587048
+    },
+    "hsk2-answers.pdf": {
+      "member": "HSK/HSK（二级）样卷答案.pdf",
+      "sha256": "4bb64c8d61a3b385c66cce19222edafbd6149d8542339fbaa4bf04487bc7dbfd",
+      "bytes": 73436
+    },
+    "hsk2.mp3": {
+      "member": "HSK/音频/HSK（二级）样卷.mp3",
+      "sha256": "96e5eb75ad163775ddce71d86c523a32035e6ed0bb2a1c67993623602f17f11c",
+      "bytes": 17098829
+    }
+  },
+  "transcript_origin": "project_transcription",
+  "segments": [
+    {
+      "id": "HSK3_L1_H124169Z_Q05_T01",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 5,
+      "turn": 1,
+      "start_seconds": 170.5,
+      "end_seconds": 172.4,
+      "transcript": "很高兴。",
+      "pinyin_numbered": "hen3 gao1 xing4",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "341c8c7d136fd4e3ecaa8091d7bef8229289a7bc799851f86eaf42855cd2fc9b",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 2
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q06_T01",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 6,
+      "turn": 1,
+      "start_seconds": 224.03,
+      "end_seconds": 226.71,
+      "transcript": "你家有几口人？",
+      "pinyin_numbered": "ni3 jia1 you3 ji3 kou3 ren2",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "106fb8a15a1643fbc71aa3fcb93688fb7733094f3e8492234b1672eab7f8df80",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q08_T01",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 8,
+      "turn": 1,
+      "start_seconds": 268.44,
+      "end_seconds": 270.82,
+      "transcript": "你会开车吗？",
+      "pinyin_numbered": "ni3 hui4 kai1 che1 ma5",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "ed4fd9941fe59d3946cdb11c9f46457a89ac098c15a55e5c75ff723ee3dbb19d",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q09_T01",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 9,
+      "turn": 1,
+      "start_seconds": 290.99,
+      "end_seconds": 293.46,
+      "transcript": "儿子在做什么呢？",
+      "pinyin_numbered": "er2 zi5 zai4 zuo4 shen2 me5 ne5",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "bdae91d539f46846c39dd29351f1557c08ba410ca8f6df0dc14d21937d45f37c",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q10_T01",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 10,
+      "turn": 1,
+      "start_seconds": 314.05,
+      "end_seconds": 316.88,
+      "transcript": "这个汉字怎么读？",
+      "pinyin_numbered": "zhe4 ge5 han4 zi4 zen3 me5 du2",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "227801f4647dca552552c7e491e22bdb0646e1c1750483002efea79a5f5c0f00",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q11_T01",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 11,
+      "turn": 1,
+      "start_seconds": 383.43,
+      "end_seconds": 387.02,
+      "transcript": "这家超市的东西很便宜。",
+      "pinyin_numbered": "zhe4 jia1 chao1 shi4 de5 dong1 xi5 hen3 pian2 yi5",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "2451a5aa4606ad708eac68ef3ca8698364a3c3e252801f4d6ff3f784a8142cf3",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q11_T02",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 11,
+      "turn": 2,
+      "start_seconds": 387.31,
+      "end_seconds": 390.01,
+      "transcript": "对，东西也很多。",
+      "pinyin_numbered": "dui4 dong1 xi5 ye3 hen3 duo1",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "4bc8fdaad7cf54265989a5710102db4b529f29e23c2a2eb77967de9a8ea9a416",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q12_T02",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 12,
+      "turn": 2,
+      "start_seconds": 429.12,
+      "end_seconds": 433.8,
+      "transcript": "我还想睡呢，我们今天不上课。",
+      "pinyin_numbered": "wo3 hai2 xiang3 shui4 ne5 wo3 men5 jin1 tian1 bu2 shang4 ke4",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "b36da1602f8f6575e5616d1f58d41e7714c55a27c58bc4b27cf3c3556537d551",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 2
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q13_T01",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 13,
+      "turn": 1,
+      "start_seconds": 456.31,
+      "end_seconds": 457.77,
+      "transcript": "你喜欢吗？",
+      "pinyin_numbered": "ni3 xi3 huan5 ma5",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "188e67646ea5277528d8295f2a8fd9e30f4872b5a8a83b6992b464f6dc670025",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 2
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q13_T02",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 13,
+      "turn": 2,
+      "start_seconds": 452.42,
+      "end_seconds": 454.32,
+      "transcript": "喜欢，谢谢。",
+      "pinyin_numbered": "xi3 huan5 xie4 xie5",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "5e249b860935a4b1b41d7ac73bf31befe501e0e741d45c713b254fb2a3470f30",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q14_T01",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 14,
+      "turn": 1,
+      "start_seconds": 484.8,
+      "end_seconds": 488.0,
+      "transcript": "看，这里有一只猫。",
+      "pinyin_numbered": "kan4 zhe4 li3 you3 yi4 zhi1 mao1",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "d7a225f29ecd858318bdef0393a18a29f4bfab7cfd59ad64e15c3b8254bbf51e",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 2
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q15_T01",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 15,
+      "turn": 1,
+      "start_seconds": 507.5,
+      "end_seconds": 510.46,
+      "transcript": "老师，我有一个问题。",
+      "pinyin_numbered": "lao3 shi1 wo3 you3 yi2 ge5 wen4 ti2",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "e87aaa0495081d5c98337c094bc7be4dacf4c89428c327cf41f3fc71fe6a4d0a",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q15_T02",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 15,
+      "turn": 2,
+      "start_seconds": 510.52,
+      "end_seconds": 512.44,
+      "transcript": "好的，你请说。",
+      "pinyin_numbered": "hao3 de5 ni3 qing3 shuo1",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "c9036c73d413d91004044d5cc6289d4c2795d2a956db8c8c7bcb042e7e9f669a",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q18_T01",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 18,
+      "turn": 1,
+      "start_seconds": 674.78,
+      "end_seconds": 677.43,
+      "transcript": "这件衣服不好看。",
+      "pinyin_numbered": "zhe4 jian4 yi1 fu5 bu4 hao3 kan4",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "4b978dddde4255bb236fc140a922dc2ae4a6787ca8ae978b94935c530f40aecc",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 2
+    },
+    {
+      "id": "HSK3_L1_H124169Z_Q19_T01",
+      "hsk_level": 1,
+      "hsk_version": "3.0",
+      "exam_code": "H124169Z",
+      "question": 19,
+      "turn": 1,
+      "start_seconds": 698.6,
+      "end_seconds": 702.35,
+      "transcript": "那家饺子店在学校里边。",
+      "pinyin_numbered": "na4 jia1 jiao3 zi5 dian4 zai4 xue2 xiao4 li3 bian5",
+      "speaker": "HSK1_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "8cced0782f5bebb792291ee8791a977c2e66d8290d9e31683435810a1f9673b3",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q03_T01",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 3,
+      "turn": 1,
+      "start_seconds": 135.5,
+      "end_seconds": 139.65,
+      "transcript": "弟弟的个子比去年高了不少。",
+      "pinyin_numbered": "di4 di5 de5 ge4 zi5 bi3 qu4 nian2 gao1 le5 bu4 shao3",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "160e9d1214587d4a1fbad9154a684b07e9632c3624d8a89a3e0734617ce22d3a",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q05_T01",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 5,
+      "turn": 1,
+      "start_seconds": 174.13,
+      "end_seconds": 177.41,
+      "transcript": "这是您的东西，请拿好。",
+      "pinyin_numbered": "zhe4 shi4 nin2 de5 dong1 xi5 qing3 na2 hao3",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "0cfcaf357d81a010f18d6b28fe13d14b7f9fc8ce32c34e365bb4c567aeabb35b",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q06_T01",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 6,
+      "turn": 1,
+      "start_seconds": 236.94,
+      "end_seconds": 238.72,
+      "transcript": "你在笑什么呢？",
+      "pinyin_numbered": "ni3 zai4 xiao4 shen2 me5 ne5",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "40b318fd9925c8a8b034632d7e7580d0322b5699d5ff1ac54d1c0094856b3ba2",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q06_T02",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 6,
+      "turn": 2,
+      "start_seconds": 247.35,
+      "end_seconds": 250.76,
+      "transcript": "电视上的这个人太有意思了。",
+      "pinyin_numbered": "dian4 shi4 shang4 de5 zhe4 ge5 ren2 tai4 you3 yi4 si5 le5",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "de95cceda811a4d0646cb03bcb863a2bc84533093c41b63ca19ef4dbdcc9f3f6",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 2
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q07_T02",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 7,
+      "turn": 2,
+      "start_seconds": 267.91,
+      "end_seconds": 270.28,
+      "transcript": "谢谢，我自己来吧。",
+      "pinyin_numbered": "xie4 xie5 wo3 zi4 ji3 lai2 ba5",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "0ec4468ee4205fab016545823e38dcb9dbab1578f9ddfce9a51160782951cc81",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q08_T01",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 8,
+      "turn": 1,
+      "start_seconds": 298.4,
+      "end_seconds": 300.61,
+      "transcript": "我走了，再见。",
+      "pinyin_numbered": "wo3 zou3 le5 zai4 jian4",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "c24dc6ed593c214ed27a08839f065bdbc9102e57d8b60ac6186e0147b63a9d1e",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 2
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q09_T01",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 9,
+      "turn": 1,
+      "start_seconds": 317.4,
+      "end_seconds": 320.95,
+      "transcript": "头还疼吗？去看医生吧。",
+      "pinyin_numbered": "tou2 hai2 teng2 ma5 qu4 kan4 yi1 sheng1 ba5",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "3ccd7b7ba99cff8c4cb2c68d8b2dfbfedb4b7619c24098e9aff096f9ca161750",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q11_T01",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 11,
+      "turn": 1,
+      "start_seconds": 382.5,
+      "end_seconds": 386.26,
+      "transcript": "这些花送给你，希望你喜欢。",
+      "pinyin_numbered": "zhe4 xie1 hua1 song4 gei3 ni3 xi1 wang4 ni3 xi3 huan5",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "9b9c9952d0c5fef0a7c44c4d90c6e588f47be8070c46f2a86e04f7724b71967a",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q11_T02",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 11,
+      "turn": 2,
+      "start_seconds": 386.42,
+      "end_seconds": 389.02,
+      "transcript": "你真好，我很喜欢。",
+      "pinyin_numbered": "ni3 zhen1 hao3 wo3 hen3 xi3 huan5",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "2aa96dcfbe3d91328ffd95b31f57debda70b460671760ebcd2cb27c552183255",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q12_T01",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 12,
+      "turn": 1,
+      "start_seconds": 411.16,
+      "end_seconds": 413.3,
+      "transcript": "要不要喝杯咖啡？",
+      "pinyin_numbered": "yao4 bu5 yao4 he1 bei1 ka1 fei1",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "6ba228aef06338dd5ee89ae0cf98069fda3a71f0c6b22739a8e8ebf1c29f1b72",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q12_T02",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 12,
+      "turn": 2,
+      "start_seconds": 413.72,
+      "end_seconds": 418.05,
+      "transcript": "我早上已经喝过了，现在不喝了。",
+      "pinyin_numbered": "wo3 zao3 shang5 yi3 jing1 he1 guo5 le5 xian4 zai4 bu4 he1 le5",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "b0790f36efadd9704a49f5bca160195ae467cd397f3e29a057ca502379b05a05",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q13_T01",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 13,
+      "turn": 1,
+      "start_seconds": 440.76,
+      "end_seconds": 444.46,
+      "transcript": "妈妈，我不想穿这么多衣服。",
+      "pinyin_numbered": "ma1 ma5 wo3 bu4 xiang3 chuan1 zhe4 me5 duo1 yi1 fu5",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "8d767cb0258b44ee7b62f7153fe5211b9f3a805ed3e13b3e0ee15e2321644c39",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q13_T02",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 13,
+      "turn": 2,
+      "start_seconds": 444.65,
+      "end_seconds": 448.1,
+      "transcript": "今天外面很冷，要多穿点。",
+      "pinyin_numbered": "jin1 tian1 wai4 mian4 hen3 leng3 yao4 duo1 chuan1 dian3",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "320b76d62ba040af2c6b237731b721c9818b2c11f105d939f637cee8a97b4dc1",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q15_T01",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 15,
+      "turn": 1,
+      "start_seconds": 507.13,
+      "end_seconds": 509.92,
+      "transcript": "你在本子上画了什么？",
+      "pinyin_numbered": "ni3 zai4 ben3 zi5 shang4 hua4 le5 shen2 me5",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "a18f097597d9e79bd64f2e26f346967cfe63b39d797c61d6de79d43516e92207",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 2
+    },
+    {
+      "id": "HSK3_L2_H225172Z_Q16_T02",
+      "hsk_level": 2,
+      "hsk_version": "3.0",
+      "exam_code": "H225172Z",
+      "question": 16,
+      "turn": 2,
+      "start_seconds": 588.4,
+      "end_seconds": 592.04,
+      "transcript": "还是坐地铁吧，比公交车快。",
+      "pinyin_numbered": "hai2 shi5 zuo4 di4 tie3 ba5 bi3 gong1 jiao1 che1 kuai4",
+      "speaker": "HSK2_OFFICIAL_VOICE",
+      "review": {
+        "status": "approved",
+        "method": "editorial_text_check_and_two_pass_audio_ASR",
+        "human_listening_review": false,
+        "verified_pcm_sha256": "1968d9a9d864f03733864d1e6eac3625e347ce9c20588348537254a5c5b3fa82",
+        "boundary_check": "original_PCM_10ms_RMS_pause_inspection",
+        "asr_text_match": true
+      },
+      "source_reading": 1
+    }
+  ],
+  "archive_url": "https://hsk-sample-1409982902.cos.ap-beijing.myqcloud.com/HSK3.0.zip",
+  "pinyin_policy": "Project-authored pedagogical pinyin; neutral tones and common 一/不 tone sandhi are marked. Other third-tone sandhi keeps lexical tones.",
+  "review_policy": "Automated audio/text cross-check plus editorial text/pinyin and waveform boundary checks. No human listening review has been performed."
+}

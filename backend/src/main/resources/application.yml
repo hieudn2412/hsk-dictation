@@ -1,0 +1,31 @@
+server:
+  port: ${PORT:8080}
+  address: ${BIND_ADDRESS:127.0.0.1}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+spring:
+  profiles:
+    default: hsk3
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./runtime/hsk3;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+app:
+  dataset-directory: ${DATASET_DIRECTORY:../data/processed/hsk3}
+  dataset-name: HSK 3.0
+  dataset-license: Copyright CTI / CLEC
+  dataset-source-url: https://www.chinesetest.cn/
+  dataset-attribution: CTI / Center for Language Education and Cooperation
+  import-enabled: ${IMPORT_ENABLED:true}
+  include-pending: ${INCLUDE_PENDING:false}
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
