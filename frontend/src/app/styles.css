@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=Noto+Serif+SC:wght@400;500;600&display=swap");
 
-/* Thư phòng: giấy Tuyên sáng (mặc định), mực tối theo cài đặt hệ thống.
+/* Thư phòng: giấy Tuyên sáng mặc định; mực tối khi người dùng bật bằng nút trên header (data-theme="dark").
    Chữ dùng màu từ --muted trở lên đều đạt tương phản WCAG AA (≥ 4.5:1) trên --background và --surface-raised. */
 :root {
   font-family: "Inter", system-ui, sans-serif;
@@ -29,28 +29,26 @@
   --shadow: #3a2a1426;
   --backdrop: #2a211866;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --background: #16130f; /* mực */
-    --surface-raised: #1f1b16;
-    --surface: #2a251e;
-    --surface-strong: #353026;
-    --primary: #efe7d8;
-    --secondary: #bdb2a1;
-    --muted: #988e7f;
-    --faint: #766c5e;
-    --line: #3b352c;
-    --line-strong: #4d463b;
-    --accent: #e0645a;
-    --accent-hover: #ea8078;
-    --on-accent: #1a0e0b;
-    --correct: #6cbba7;
-    --incorrect: #f08174;
-    --missing: #d9a441;
-    --shadow: #00000066;
-    --backdrop: #0a0806bf;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #16130f; /* mực */
+  --surface-raised: #1f1b16;
+  --surface: #2a251e;
+  --surface-strong: #353026;
+  --primary: #efe7d8;
+  --secondary: #bdb2a1;
+  --muted: #988e7f;
+  --faint: #766c5e;
+  --line: #3b352c;
+  --line-strong: #4d463b;
+  --accent: #e0645a;
+  --accent-hover: #ea8078;
+  --on-accent: #1a0e0b;
+  --correct: #6cbba7;
+  --incorrect: #f08174;
+  --missing: #d9a441;
+  --shadow: #00000066;
+  --backdrop: #0a0806bf;
 }
 * {
   box-sizing: border-box;
