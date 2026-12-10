@@ -1,21 +1,56 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=Noto+Sans+SC:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=Noto+Serif+SC:wght@400;500;600&display=swap");
 
+/* Thư phòng: giấy Tuyên sáng (mặc định), mực tối theo cài đặt hệ thống.
+   Chữ dùng màu từ --muted trở lên đều đạt tương phản WCAG AA (≥ 4.5:1) trên --background và --surface-raised. */
 :root {
   font-family: "Inter", system-ui, sans-serif;
   font-size: 16px;
-  color: #f4f4f5;
-  background: #18181b;
-  color-scheme: dark;
+  color: var(--primary);
+  background: var(--background);
+  color-scheme: light;
   font-synthesis: none;
-  --background: #18181b;
-  --surface: #27272a;
-  --primary: #f4f4f5;
-  --secondary: #a1a1aa;
-  --muted: #71717a;
-  --accent: #38bdf8;
-  --correct: #34d399;
-  --incorrect: #f87171;
-  --missing: #fbbf24;
+  --font-han: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --background: #f5efe3; /* giấy Tuyên */
+  --surface-raised: #fcf9f2; /* hộp thoại, ô nhập */
+  --surface: #ebe3d2; /* hover, nền phụ */
+  --surface-strong: #e0d5bf; /* trạng thái đang chọn */
+  --primary: #1f1b16; /* mực */
+  --secondary: #4f473d;
+  --muted: #675e52;
+  --faint: #8a7f70; /* chỉ cho đồ hoạ, không cho chữ */
+  --line: #d8cdb9;
+  --line-strong: #c4b79f;
+  --accent: #b03a2e; /* đỏ son 朱砂 */
+  --accent-hover: #962f25;
+  --on-accent: #fff9f2;
+  --correct: #2b6a5c; /* ngọc bích */
+  --incorrect: #a82a20;
+  --missing: #8f6414; /* vàng đất */
+  --shadow: #3a2a1426;
+  --backdrop: #2a211866;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #16130f; /* mực */
+    --surface-raised: #1f1b16;
+    --surface: #2a251e;
+    --surface-strong: #353026;
+    --primary: #efe7d8;
+    --secondary: #bdb2a1;
+    --muted: #988e7f;
+    --faint: #766c5e;
+    --line: #3b352c;
+    --line-strong: #4d463b;
+    --accent: #e0645a;
+    --accent-hover: #ea8078;
+    --on-accent: #1a0e0b;
+    --correct: #6cbba7;
+    --incorrect: #f08174;
+    --missing: #d9a441;
+    --shadow: #00000066;
+    --backdrop: #0a0806bf;
+  }
 }
 * {
   box-sizing: border-box;
@@ -114,12 +149,12 @@ button {
 .brand-mark {
   display: grid;
   place-items: center;
-  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--font-han);
   font-size: 23px;
   color: var(--accent);
   width: 38px;
   height: 38px;
-  border: 1px solid #3b3b41;
+  border: 1px solid var(--line);
   border-radius: 11px;
   font-weight: 400;
 }
@@ -145,7 +180,7 @@ button {
   padding: 0;
   background: transparent;
   border: 0;
-  color: #8b8b95;
+  color: var(--secondary);
   border-radius: 8px;
 }
 .icon-button:hover {
@@ -156,11 +191,11 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid #38383e;
+  border: 1px solid var(--line);
   background: transparent;
   border-radius: 8px;
   padding: 8px 12px;
-  color: #a1a1aa;
+  color: var(--secondary);
   font-size: 13px;
 }
 .nav-button:hover,
@@ -191,7 +226,7 @@ button {
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: #a1a1aa;
+  color: var(--secondary);
   letter-spacing: 0.1em;
   font-weight: 500;
 }
@@ -204,7 +239,7 @@ button {
   margin-right: 2px;
 }
 .context-divider {
-  color: #52525b;
+  color: var(--muted);
 }
 .stage-heading h1 {
   font-size: 24px;
@@ -214,7 +249,7 @@ button {
   margin-top: 16px;
 }
 .stage-heading h1 span {
-  color: #71717a;
+  color: var(--muted);
 }
 .audio-player {
   position: relative;
@@ -232,26 +267,26 @@ button {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  border: 1px solid #45454e;
+  border: 1px solid var(--line-strong);
   background: var(--surface);
-  color: #f4f4f5;
+  color: var(--primary);
   transition:
     transform 100ms,
     box-shadow 100ms,
     background 100ms;
 }
 .play-button:hover {
-  background: #34343a;
-  border-color: #5e5e67;
+  background: var(--surface-strong);
+  border-color: var(--line-strong);
 }
 .play-button.is-flashing {
   transform: scale(0.95);
   color: var(--accent);
   border-color: var(--accent);
-  background: #23313a;
+  background: color-mix(in srgb, var(--accent) 12%, var(--background));
   box-shadow:
-    0 0 0 5px #38bdf80c,
-    0 0 24px #38bdf818;
+    0 0 0 5px color-mix(in srgb, var(--accent) 6%, transparent),
+    0 0 24px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .waveform-control {
   position: relative;
@@ -270,7 +305,7 @@ button {
 }
 .waveform i {
   display: block;
-  background: #3f3f46;
+  background: var(--faint);
   border-radius: 3px;
   width: 4px;
   max-width: 5px;
@@ -279,7 +314,7 @@ button {
   transition: background 160ms;
 }
 .waveform i.heard {
-  background: #f4f4f5;
+  background: var(--primary);
 }
 .waveform-seek {
   position: absolute;
@@ -291,14 +326,14 @@ button {
   margin: 0;
 }
 .waveform-control:focus-within {
-  outline: 1px solid #38bdf855;
+  outline: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   outline-offset: 5px;
 }
 .speed-pills {
   display: flex;
   flex-shrink: 0;
   border-radius: 20px;
-  border: 1px solid #343439;
+  border: 1px solid var(--line);
   padding: 3px;
   gap: 2px;
 }
@@ -307,7 +342,7 @@ button {
   border: 0;
   font-size: 12px;
   border-radius: 20px;
-  color: #71717a;
+  color: var(--muted);
   min-width: 39px;
   min-height: 30px;
   padding: 5px 6px;
@@ -315,14 +350,14 @@ button {
 }
 .speed-pills button[aria-pressed="true"] {
   color: var(--primary);
-  background: #34343b;
+  background: var(--surface-strong);
 }
 .audio-caption {
   margin: 15px 0 0 76px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #71717a;
+  color: var(--muted);
   font-size: 12px;
   letter-spacing: 0.08em;
 }
@@ -337,7 +372,7 @@ button {
 .replay-button {
   border: 0;
   background: transparent;
-  color: #71717a;
+  color: var(--muted);
   display: grid;
   place-items: center;
   padding: 3px;
@@ -347,7 +382,7 @@ button {
   color: var(--primary);
 }
 .muted {
-  color: #52525b;
+  color: var(--muted);
 }
 .audio-error {
   position: absolute;
@@ -369,13 +404,13 @@ button {
   justify-content: space-between;
   gap: 10px;
   font-size: 12px;
-  color: #71717a;
+  color: var(--muted);
   letter-spacing: 0.1em;
   margin-bottom: 15px;
 }
 .input-heading > span {
   font-size: 12px;
-  color: #52525b;
+  color: var(--muted);
   letter-spacing: 0;
 }
 .character-surface {
@@ -383,7 +418,7 @@ button {
   --cell-width: calc(var(--hanzi-size) * 1.08);
   --cell-height: 58px;
   position: relative;
-  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--font-han);
   font-size: var(--hanzi-size);
   min-height: var(--cell-height);
   padding: 0;
@@ -408,7 +443,7 @@ button {
   position: absolute;
   content: "";
   height: 2px;
-  background: #3f3f46;
+  background: var(--faint);
   bottom: 3px;
   left: 4px;
   right: 4px;
@@ -417,8 +452,8 @@ button {
     box-shadow 200ms;
 }
 .is-focused .character-slot.ungraded::after {
-  background: #4b6778;
-  box-shadow: 0 2px 12px #38bdf80b;
+  background: color-mix(in srgb, var(--accent) 45%, var(--faint));
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--accent) 6%, transparent);
 }
 .is-focused .character-slot.has-caret::after {
   background: var(--accent);
@@ -467,7 +502,7 @@ button {
   overflow: hidden;
 }
 .native-answer::selection {
-  background: #38bdf82b;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 .is-composing .native-answer {
   color: var(--primary);
@@ -478,7 +513,7 @@ button {
   visibility: hidden;
 }
 .is-composing .character-slot.ungraded::after {
-  background: #38bdf880;
+  background: color-mix(in srgb, var(--accent) 50%, transparent);
 }
 .character-slot.correct {
   color: var(--correct);
@@ -507,7 +542,7 @@ button {
 }
 .input-help {
   font-size: 12px;
-  color: #71717a;
+  color: var(--muted);
   text-align: center;
   line-height: 1.6;
   margin-top: 15px;
@@ -523,7 +558,7 @@ button {
   justify-content: center;
   gap: 15px;
   margin-bottom: 12px;
-  color: #a1a1aa;
+  color: var(--secondary);
   font-size: 13px;
 }
 .feedback-status > span:first-child {
@@ -540,12 +575,12 @@ button {
   white-space: nowrap;
 }
 .score small {
-  color: #71717a;
+  color: var(--muted);
   font-size: 12px;
   font-weight: 400;
 }
 .pinyin {
-  color: #a1a1aa;
+  color: var(--secondary);
   font-size: 15px;
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -553,7 +588,7 @@ button {
 }
 .correct-answer {
   color: var(--correct);
-  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--font-han);
   font-size: 24px;
   letter-spacing: 0.08em;
   line-height: 1.6;
@@ -561,7 +596,7 @@ button {
   overflow-wrap: anywhere;
 }
 .translation {
-  color: #d4d4d8;
+  color: var(--primary);
   font-size: 16px;
   line-height: 1.6;
   margin-top: 8px;
@@ -574,7 +609,7 @@ button {
   gap: 16px;
 }
 .gentle-hint {
-  color: #71717a;
+  color: var(--muted);
   font-size: 12px;
 }
 .primary-button,
@@ -592,33 +627,33 @@ button {
   min-height: 42px;
 }
 .primary-button {
-  background: #38bdf8;
-  color: #10232c;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .primary-button:hover:not(:disabled) {
-  background: #7dd3fc;
+  background: var(--accent-hover);
 }
 .primary-button:disabled {
   opacity: 1;
-  background: #27272a;
-  border-color: #35353b;
-  color: #71717a;
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
 }
 .secondary-button {
-  color: #a1a1aa;
+  color: var(--secondary);
   background: transparent;
-  border-color: #3f3f46;
+  border-color: var(--line);
 }
 .secondary-button:hover:not(:disabled) {
-  background: #27272a;
-  color: #f4f4f5;
+  background: var(--surface);
+  color: var(--primary);
 }
 .has-result .stage-actions {
   justify-content: center;
 }
 .stage-footnote {
   text-align: center;
-  color: #606069;
+  color: var(--muted);
   font-size: 12px;
   margin-top: 24px;
   line-height: 1.5;
@@ -626,7 +661,7 @@ button {
 .error {
   font-size: 12px;
   line-height: 1.5;
-  color: #f87171;
+  color: var(--incorrect);
 }
 .submission-error {
   text-align: center;
@@ -647,7 +682,7 @@ button {
   justify-content: center;
   gap: 24px;
   font-size: 12px;
-  color: #71717a;
+  color: var(--muted);
 }
 .keyboard-shortcuts > span {
   display: inline-flex;
@@ -656,10 +691,10 @@ button {
 }
 kbd {
   display: inline-block;
-  border: 1px solid #3f3f46;
+  border: 1px solid var(--line);
   border-bottom-width: 2px;
-  background: #232326;
-  color: #a1a1aa;
+  background: var(--surface-raised);
+  color: var(--secondary);
   font: inherit;
   font-size: 12px;
   line-height: 1.4;
@@ -675,7 +710,7 @@ kbd {
   gap: 9px;
   align-items: center;
   font-size: 12px;
-  color: #71717a;
+  color: var(--muted);
 }
 .lesson-navigation > span {
   min-width: 40px;
@@ -687,12 +722,12 @@ kbd {
   align-items: center;
   gap: 24px;
   text-align: center;
-  color: #a1a1aa;
+  color: var(--secondary);
 }
 .state-message h1 {
   font-weight: 450;
   font-size: 22px;
-  color: #f4f4f5;
+  color: var(--primary);
 }
 .state-message p {
   font-size: 14px;
@@ -700,7 +735,7 @@ kbd {
 .loading-ring {
   width: 30px;
   height: 30px;
-  border: 2px solid #3f3f46;
+  border: 2px solid var(--line);
   border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 900ms linear infinite;
@@ -710,14 +745,14 @@ kbd {
   width: min(640px, calc(100vw - 40px));
   max-height: calc(100dvh - 40px);
   overflow: hidden;
-  border: 1px solid #3f3f46;
+  border: 1px solid var(--line);
   border-radius: 16px;
   color: var(--primary);
-  background: #202023;
-  box-shadow: 0 24px 100px #0005;
+  background: var(--surface-raised);
+  box-shadow: 0 24px 100px var(--shadow);
 }
 .focus-dialog::backdrop {
-  background: #09090bbf;
+  background: var(--backdrop);
   backdrop-filter: blur(7px);
 }
 .dialog-content {
@@ -740,7 +775,7 @@ kbd {
 }
 .dialog-description {
   font-size: 13px;
-  color: #a1a1aa;
+  color: var(--secondary);
   margin-bottom: 14px;
 }
 .dialog-filters,
@@ -750,33 +785,33 @@ kbd {
   align-items: center;
   margin-bottom: 20px;
 }
-.filter-label { color: #a1a1aa; font-size: 10px; letter-spacing: .12em; margin: 0 0 8px; }
+.filter-label { color: var(--secondary); font-size: 10px; letter-spacing: .12em; margin: 0 0 8px; }
 .hsk-filters { margin-bottom: 18px; }
 .hsk-filters button { display: inline-flex; align-items: center; gap: 8px; }
 .hsk-filters small { opacity: .65; font-size: 11px; }
 .dialog-filters button small { opacity: .65; font-size: 11px; }
 .dialog-filters button:disabled { opacity: .4; cursor: not-allowed; }
 .hsk-context { color: var(--accent); }
-.navigation-error { position: absolute; top: 4px; left: 24px; right: 24px; display: flex; justify-content: center; align-items: center; gap: 12px; color: #fca5a5; font-size: 12px; }
-.navigation-error button { background: transparent; border: 1px solid #52525b; border-radius: 6px; padding: 5px 10px; color: #f4f4f5; }
+.navigation-error { position: absolute; top: 4px; left: 24px; right: 24px; display: flex; justify-content: center; align-items: center; gap: 12px; color: var(--incorrect); font-size: 12px; }
+.navigation-error button { background: transparent; border: 1px solid var(--muted); border-radius: 6px; padding: 5px 10px; color: var(--primary); }
 @media (max-height: 570px) { .hsk-filters { margin-bottom: 10px; } .filter-label { margin-bottom: 4px; } }
 .dialog-filters button,
 .dialog-tabs button {
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: #a1a1aa;
+  color: var(--secondary);
   padding: 8px 12px;
   font-size: 13px;
 }
 .dialog-filters button[aria-pressed="true"],
 .dialog-tabs button[aria-pressed="true"] {
-  background: #34343b;
-  color: #f4f4f5;
+  background: var(--surface-strong);
+  color: var(--primary);
 }
 .dialog-filters > span {
   margin-left: auto;
-  color: #71717a;
+  color: var(--muted);
   font-size: 12px;
 }
 .lesson-grid {
@@ -791,28 +826,28 @@ kbd {
   align-items: flex-start;
   flex-direction: column;
   gap: 7px;
-  border: 1px solid #3a3a40;
-  background: #27272a;
+  border: 1px solid var(--line);
+  background: var(--background);
   border-radius: 10px;
   padding: 14px;
-  color: #a1a1aa;
+  color: var(--secondary);
   text-align: left;
 }
 .lesson-tile.current {
-  border-color: #38bdf880;
-  background: #26333c;
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--background));
 }
 .lesson-tile > span {
   font-size: 12px;
 }
 .lesson-tile > strong {
   font-size: 18px;
-  color: #f4f4f5;
+  color: var(--primary);
   font-weight: 450;
 }
 .lesson-tile > small {
   font-size: 12px;
-  color: #71717a;
+  color: var(--muted);
 }
 .dialog-pagination {
   display: flex;
@@ -823,7 +858,7 @@ kbd {
 }
 .dialog-pagination > span {
   font-size: 12px;
-  color: #71717a;
+  color: var(--muted);
 }
 .dialog-pagination .secondary-button {
   min-height: 36px;
@@ -836,18 +871,18 @@ kbd {
   align-items: center;
   gap: 16px;
   text-align: center;
-  color: #a1a1aa;
+  color: var(--secondary);
   padding: 24px 0;
   font-size: 14px;
 }
 .dialog-message h3 {
   font-size: 16px;
   font-weight: 450;
-  color: #f4f4f5;
+  color: var(--primary);
 }
 .history-list article {
   padding: 15px 0;
-  border-top: 1px solid #34343b;
+  border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -857,7 +892,7 @@ kbd {
   min-width: 0;
 }
 .history-list article p {
-  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--font-han);
   font-size: 18px;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -866,32 +901,32 @@ kbd {
 }
 .history-list article span {
   font-size: 12px;
-  color: #71717a;
+  color: var(--muted);
 }
 .history-list article strong {
   font-size: 18px;
-  color: #fbbf24;
+  color: var(--missing);
   white-space: nowrap;
 }
 .history-list article strong.perfect {
-  color: #34d399;
+  color: var(--correct);
 }
 .history-list article small {
   font-size: 12px;
   margin-left: 3px;
-  color: #71717a;
+  color: var(--muted);
   font-weight: 400;
 }
 .about-content {
   min-height: 290px;
-  color: #a1a1aa;
+  color: var(--secondary);
   font-size: 14px;
   line-height: 1.8;
 }
 .about-content h3 {
   font-size: 19px;
   font-weight: 450;
-  color: #f4f4f5;
+  color: var(--primary);
   margin-bottom: 18px;
 }
 .about-content p {
@@ -1295,7 +1330,7 @@ kbd {
     flex-direction: row;
     padding: 3px;
     gap: 0;
-    border: 1px solid #343439;
+    border: 1px solid var(--line);
   }
   .speed-pills button {
     min-width: 30px;
@@ -1370,11 +1405,11 @@ kbd {
 /* Account */
 .account-button > span { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .auth-form { display: flex; flex-direction: column; gap: 14px; }
-.auth-form label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #a1a1aa; letter-spacing: .04em; }
+.auth-form label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--secondary); letter-spacing: .04em; }
 .auth-form input {
-  border: 1px solid #3f3f46;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: #1f1f23;
+  background: var(--surface-raised);
   color: var(--primary);
   padding: 10px 12px;
   font-size: 14px;
@@ -1385,7 +1420,7 @@ kbd {
 .google-button {
   display: flex;
   justify-content: center;
-  border: 1px solid #3f3f46;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 10px 12px;
   color: var(--primary);
@@ -1394,8 +1429,8 @@ kbd {
 }
 .google-button:hover { background: var(--surface); }
 .auth-divider { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--muted); font-size: 12px; }
-.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: #3f3f46; }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .account-name { font-size: 18px; font-weight: 550; margin-bottom: 4px; }
-.account-methods { margin: 0 0 20px; padding-left: 18px; color: #a1a1aa; font-size: 13px; line-height: 1.8; }
+.account-methods { margin: 0 0 20px; padding-left: 18px; color: var(--secondary); font-size: 13px; line-height: 1.8; }
 @media (max-width: 640px) { .account-button > span { display: none; } }
 .history-list.is-loading { opacity: .55; transition: opacity 150ms; }
