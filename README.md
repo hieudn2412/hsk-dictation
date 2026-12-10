@@ -33,6 +33,23 @@ Launcher xác nhận 30 câu, 15 câu mỗi cấp và frontend proxy trước kh
 python scripts/prepare_hsk3.py --offline
 ~~~
 
+## Chạy trên Linux/macOS
+
+Cùng yêu cầu như trên (lệnh Python thường là python3). Launcher scripts/start.sh
+làm đúng các bước và kiểm tra của start.ps1, kể cả chạy server nền sau khi đóng terminal:
+
+~~~bash
+python3 scripts/prepare_hsk3.py
+python3 scripts/validate_dataset.py
+(cd frontend && npm ci)
+scripts/start.sh
+~~~
+
+~~~bash
+scripts/stop.sh
+scripts/start.sh --skip-build
+~~~
+
 Để phát triển: chạy mvn spring-boot:run trong backend và npm run dev trong frontend.
 Dừng server hiện tại trước khi đổi cách chạy.
 
