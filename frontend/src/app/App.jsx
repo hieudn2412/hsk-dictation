@@ -7,6 +7,7 @@ import DatasetSource from "../features/dictation/components/DatasetSource.jsx";
 import AuthDialog from "../features/auth/components/AuthDialog.jsx";
 import AccountPanel from "../features/auth/components/AccountPanel.jsx";
 import { useAuth } from "../features/auth/useAuth.js";
+import { useTheme } from "../lib/useTheme.js";
 
 const PAGE_SIZE = 6;
 
@@ -256,6 +257,7 @@ export default function App() {
       : "",
   );
   const auth = useAuth();
+  const { theme, toggle: toggleTheme } = useTheme();
   const request = useRef(null);
   const retryTarget = useRef(null);
   const { band, hskLevel, page, data, selected } = view;
@@ -343,6 +345,15 @@ export default function App() {
           >
             <Icon name="list" size={17} />
             <span>Chọn câu</span>
+          </button>
+          <button
+            type="button"
+            className="icon-button"
+            aria-label={theme === "dark" ? "Chuyển sang nền sáng" : "Chuyển sang nền tối"}
+            title={theme === "dark" ? "Nền sáng" : "Nền tối"}
+            onClick={toggleTheme}
+          >
+            <Icon name={theme === "dark" ? "sun" : "moon"} />
           </button>
           <button
             type="button"

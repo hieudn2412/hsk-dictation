@@ -24,6 +24,13 @@ export default function Icon({ name, size = 20, ...props }) {
         <path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" />
       </>
     ),
+    sun: (
+      <>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </>
+    ),
+    moon: <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />,
     previous: <path d="m14 6-6 6 6 6" />,
     next: <path d="m10 6 6 6-6 6" />,
     headphones: (

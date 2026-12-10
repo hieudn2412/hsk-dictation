@@ -86,6 +86,8 @@ người khác); sau đó tài khoản đăng nhập bằng Google.
   Bài mới được chọn từ danh sách đã tải thành công.
 - Câu trước/sau chỉ đi trong tập đã chọn. Tải trang lỗi giữ nguyên bài/bản nháp.
 - Nghe/tua/lặp lại, tốc độ 0.8x/1.0x/1.2x. Nhập chữ Hán qua IME, tối đa 32 chữ.
+- Mặc định nền giấy sáng; nút ☾/☀ trên header chuyển nền tối/sáng, lựa chọn lưu
+  trong localStorage của trình duyệt (không theo chế độ tối của hệ điều hành).
 - Tab nghe lại; Enter kiểm tra; Shift+Tab chuyển focus; Esc rời ô/đóng dialog.
 - Chấm bằng khoảng cách chỉnh sửa, bỏ dấu câu/khoảng trắng. Màu từng chữ theo
   cùng phép căn chỉnh: xanh đúng, đỏ sai/thừa, vạch vàng ở chỗ thiếu chữ (không

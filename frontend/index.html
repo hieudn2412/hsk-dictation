@@ -3,8 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5efe3" />
+    <script>
+      // Apply a saved dark theme before first paint so paper does not flash; see src/lib/useTheme.js.
+      try {
+        if (localStorage.getItem("tingxie:theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="theme-color"]').content = "#16130f";
+        }
+      } catch {}
+    </script>
     <meta
       name="description"
       content="Luyện nghe và chép chính tả tiếng Trung theo từng câu với audio giọng người thật."

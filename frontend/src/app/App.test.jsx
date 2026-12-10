@@ -24,7 +24,8 @@ function browse(path) {
     totalPages: Math.ceil(rows.length/6), page };
 }
 beforeEach(() => {
-  sessionStorage.clear(); api.mockReset(); api.mockImplementation(async path => browse(path));
+  sessionStorage.clear(); localStorage.clear(); delete document.documentElement.dataset.theme;
+  api.mockReset(); api.mockImplementation(async path => browse(path));
   authApi.mockReset(); authApi.mockImplementation(async () => guest);
   window.history.replaceState(null, "", "/");
 });
@@ -297,4 +298,26 @@ it("marks lessons in the picker from recent attempts and says when only recent o
   expect(screen.getByRole("button", {name: /HSK 1 · Câu 02.*Đã thử/})).toBeTruthy();
   expect(screen.getByRole("button", {name: /HSK 1 · Câu 03/}).textContent).not.toMatch(/Đã (đúng|thử)/);
   expect(screen.getByText(/dựa trên 50 lượt luyện gần nhất/)).toBeTruthy();
+});
+
+it("opens on paper, switches to ink from the header and remembers the choice", async () => {
+  const meta = document.createElement("meta");
+  meta.name = "theme-color";
+  document.head.append(meta);
+  const first = render(<App />);
+  await screen.findByRole("textbox");
+  expect(document.documentElement.dataset.theme).toBeUndefined();
+  expect(meta.content).toBe("#f5efe3");
+  fireEvent.click(screen.getByRole("button", {name: "Chuyển sang nền tối"}));
+  expect(document.documentElement.dataset.theme).toBe("dark");
+  expect(meta.content).toBe("#16130f");
+  expect(localStorage.getItem("tingxie:theme")).toBe("dark");
+  first.unmount();
+  render(<App />);
+  await screen.findByRole("textbox");
+  expect(document.documentElement.dataset.theme).toBe("dark");
+  fireEvent.click(screen.getByRole("button", {name: "Chuyển sang nền sáng"}));
+  expect(document.documentElement.dataset.theme).toBeUndefined();
+  expect(localStorage.getItem("tingxie:theme")).toBe("light");
+  meta.remove();
 });
