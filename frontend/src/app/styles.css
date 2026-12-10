@@ -150,13 +150,16 @@ button {
   display: grid;
   place-items: center;
   font-family: var(--font-han);
-  font-size: 23px;
-  color: var(--accent);
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  font-weight: 400;
+  /* 印章: a cinnabar seal with the character cut out in paper colour. */
+  font-size: 22px;
+  color: var(--on-accent);
+  background: var(--accent);
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--on-accent) 22%, transparent);
+  font-weight: 600;
+  letter-spacing: 0;
 }
 .brand-caption {
   display: block;
@@ -248,8 +251,12 @@ button {
   line-height: 1.5;
   margin-top: 16px;
 }
-.stage-heading h1 span {
-  color: var(--muted);
+.stage-heading h1 .heading-han {
+  font-family: var(--font-han);
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  margin-right: 0.2em;
 }
 .audio-player {
   position: relative;
@@ -414,9 +421,13 @@ button {
   letter-spacing: 0;
 }
 .character-surface {
-  --hanzi-size: 26px;
-  --cell-width: calc(var(--hanzi-size) * 1.08);
-  --cell-height: 58px;
+  /* 田字格: square cells; --cell-ratio must match CELL_RATIO in CharacterInput.jsx. */
+  --hanzi-size: 30px;
+  --cell-ratio: 1.3;
+  --cell-width: calc(var(--hanzi-size) * var(--cell-ratio));
+  --cell-height: var(--cell-width);
+  --grid-frame: var(--line-strong);
+  --grid-guide: var(--line);
   position: relative;
   font-family: var(--font-han);
   font-size: var(--hanzi-size);
@@ -438,40 +449,51 @@ button {
   justify-content: center;
   line-height: var(--cell-height);
   font-weight: 400;
+  isolation: isolate;
 }
+/* The cell frame and its dashed centre cross. Inner top/left plus outer right/bottom
+   lines land on the same pixels as the neighbour's, so adjacent cells share one line. */
 .character-slot::after {
   position: absolute;
   content: "";
-  height: 2px;
-  background: var(--faint);
-  bottom: 3px;
-  left: 4px;
-  right: 4px;
+  inset: 0;
+  z-index: -1;
+  --frame: var(--grid-frame);
+  box-shadow:
+    inset 1px 1px 0 var(--frame),
+    1px 1px 0 var(--frame),
+    1px 0 0 var(--frame),
+    0 1px 0 var(--frame);
+  background:
+    repeating-linear-gradient(to bottom, var(--grid-guide) 0 3px, transparent 3px 6px)
+      center / 1px 100% no-repeat,
+    repeating-linear-gradient(to right, var(--grid-guide) 0 3px, transparent 3px 6px)
+      center / 100% 1px no-repeat;
   transition:
-    background 200ms,
+    background-color 200ms,
     box-shadow 200ms;
 }
 .is-focused .character-slot.ungraded::after {
-  background: color-mix(in srgb, var(--accent) 45%, var(--faint));
-  box-shadow: 0 2px 12px color-mix(in srgb, var(--accent) 6%, transparent);
+  --frame: color-mix(in srgb, var(--accent) 40%, var(--grid-frame));
 }
 .is-focused .character-slot.has-caret::after {
-  background: var(--accent);
+  --frame: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 .character-slot.has-caret::before {
   content: "";
   position: absolute;
-  height: 29px;
+  height: 60%;
   width: 2px;
-  background: var(--accent);
-  left: 2px;
-  top: 14px;
+  background: var(--primary);
+  left: 3px;
+  top: 20%;
   border-radius: 2px;
   animation: caret-blink 1.2s step-end infinite;
 }
 .character-slot.has-caret.caret-at-end::before {
   left: auto;
-  right: 0;
+  right: 3px;
 }
 .character-glyph {
   white-space: pre;
@@ -480,11 +502,18 @@ button {
   position: absolute;
   inset: 0 auto auto 50%;
   transform: translateX(-50%);
-  width: calc(var(--columns) * var(--cell-width));
+  /* Padding of half the letter spacing centres composing text in each cell;
+     the width grows by the same amount so the content box still holds whole cells. */
+  --half-gap: calc((var(--cell-ratio) - 1) * var(--hanzi-size) / 2);
+  width: calc(var(--columns) * var(--cell-width) + var(--half-gap));
+  padding-left: var(--half-gap);
+  margin-left: calc(var(--half-gap) / 2);
   height: calc(var(--rows) * var(--cell-height));
   min-height: var(--cell-height);
-  padding: 0;
-  margin: 0;
+  padding-top: 0;
+  padding-right: 0;
+  padding-bottom: 0;
+  margin-top: 0;
   border: 0;
   outline: 0;
   border-radius: 0;
@@ -495,7 +524,7 @@ button {
   -webkit-text-fill-color: transparent;
   font: inherit;
   font-size: var(--hanzi-size);
-  letter-spacing: 0.08em;
+  letter-spacing: calc((var(--cell-ratio) - 1) * 1em);
   line-height: var(--cell-height);
   word-break: break-all;
   overflow-wrap: anywhere;
@@ -507,13 +536,13 @@ button {
 .is-composing .native-answer {
   color: var(--primary);
   -webkit-text-fill-color: var(--primary);
-  caret-color: var(--accent);
+  caret-color: var(--primary);
 }
 .is-composing .character-glyph {
   visibility: hidden;
 }
 .is-composing .character-slot.ungraded::after {
-  background: color-mix(in srgb, var(--accent) 50%, transparent);
+  --frame: color-mix(in srgb, var(--accent) 50%, var(--grid-frame));
 }
 .character-slot.correct {
   color: var(--correct);
@@ -521,9 +550,11 @@ button {
 .character-slot.incorrect {
   color: var(--incorrect);
 }
-.character-slot.correct::after,
+.character-slot.correct::after {
+  background-color: color-mix(in srgb, var(--correct) 10%, transparent);
+}
 .character-slot.incorrect::after {
-  display: none;
+  background-color: color-mix(in srgb, var(--incorrect) 10%, transparent);
 }
 .missing-mark {
   position: absolute;
@@ -594,6 +625,18 @@ button {
   line-height: 1.6;
   margin-bottom: 8px;
   overflow-wrap: anywhere;
+}
+/* Pinyin sits above each character, in the UI font so tone marks render cleanly. */
+.ruby-answer ruby {
+  ruby-position: over;
+  margin: 0 0.06em;
+}
+.ruby-answer rt {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.5em;
+  letter-spacing: 0;
+  color: var(--secondary);
+  padding-bottom: 0.15em;
 }
 .translation {
   color: var(--primary);
@@ -1072,7 +1115,6 @@ kbd {
   }
   .character-surface {
     --hanzi-size: 26px;
-    --cell-height: 54px;
   }
   .input-heading {
     font-size: 12px;
@@ -1183,11 +1225,6 @@ kbd {
   }
   .character-surface {
     --hanzi-size: 24px;
-    --cell-height: 50px;
-  }
-  .character-slot.has-caret::before {
-    top: 11px;
-    height: 26px;
   }
   .has-result .audio-player {
     margin-bottom: 32px;
@@ -1309,7 +1346,7 @@ kbd {
     margin-top: 16px;
   }
   .has-answer:has(.is-dense) .character-surface {
-    --cell-height: 40px;
+    --hanzi-size: 22px;
   }
   .has-answer:has(.is-dense) .input-heading,
   .has-answer:has(.is-dense) .audio-caption {
