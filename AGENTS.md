@@ -102,6 +102,8 @@ python scripts/prepare_hsk3.py --offline
 .\scripts\start.ps1 -SkipBuild
 ```
 
+- Linux/macOS: `scripts/start.sh` (`--skip-build`) và `scripts/stop.sh` làm cùng
+  các bước, kiểm tra như bản `.ps1`. Đổi hành vi launcher thì sửa cả hai bản.
 - App: http://127.0.0.1:5173 · Backend: http://127.0.0.1:8080/api/catalog
 - Profile mặc định **hsk3**, DB riêng tại `backend/runtime/hsk3.mv.db`.
 - Phát triển rời: `mvn spring-boot:run` (backend) + `npm run dev` (frontend).
