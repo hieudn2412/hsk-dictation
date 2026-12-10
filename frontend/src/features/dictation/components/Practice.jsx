@@ -4,6 +4,7 @@ import AudioPlayer from "./AudioPlayer.jsx";
 import CharacterInput from "./CharacterInput.jsx";
 import { normalizeInput } from "../../../lib/inputText.js";
 import Icon from "../../../components/Icon.jsx";
+import { pairPinyin } from "../../../lib/pinyin.js";
 
 export default function Practice({
   lesson,
@@ -65,6 +66,9 @@ export default function Practice({
     }
   }
 
+  const rubyAnswer =
+    revealedAnswer &&
+    pairPinyin(revealedAnswer.correctAnswer, revealedAnswer.pinyin);
   async function submit(event) {
     event?.preventDefault();
     if (
@@ -115,7 +119,10 @@ export default function Practice({
           </span>
         </div>
         <h1 id="practice-title">
-          Lắng nghe. Viết lại. <span>Ghi nhớ.</span>
+          <span className="heading-han" lang="zh-CN">
+            听写
+          </span>{" "}
+          Nghe và viết lại
         </h1>
       </header>
       <AudioPlayer ref={player} lesson={lesson} />
@@ -168,9 +175,31 @@ export default function Practice({
                 aria-label="Đáp án tham khảo"
               >
                 <p className="correct-answer" lang="zh-CN">
-                  {revealedAnswer.correctAnswer}
+                  {rubyAnswer ? (
+                    <>
+                      <span className="ruby-answer" aria-hidden="true">
+                        {rubyAnswer.map(({ character, reading }, index) =>
+                          reading ? (
+                            <ruby key={index}>
+                              {character}
+                              <rt lang="zh-Latn-pinyin">{reading}</rt>
+                            </ruby>
+                          ) : (
+                            <span key={index}>{character}</span>
+                          ),
+                        )}
+                      </span>
+                      <span className="sr-only">
+                        {revealedAnswer.correctAnswer}
+                      </span>
+                    </>
+                  ) : (
+                    revealedAnswer.correctAnswer
+                  )}
                 </p>
-                <p className="pinyin">{revealedAnswer.pinyin}</p>
+                <p className={rubyAnswer ? "pinyin sr-only" : "pinyin"}>
+                  {revealedAnswer.pinyin}
+                </p>
               </div>
             )}
           </section>

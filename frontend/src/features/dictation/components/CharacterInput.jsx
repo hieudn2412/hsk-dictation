@@ -10,6 +10,8 @@ import {
 import { normalizeInput } from "../../../lib/inputText.js";
 
 const MAX_CHARACTERS = 32;
+// Each 田字格 cell is this many em wide; keep in step with --cell-ratio in styles.css.
+const CELL_RATIO = 1.3;
 
 const CharacterInput = forwardRef(function CharacterInput(
   {
@@ -55,7 +57,7 @@ const CharacterInput = forwardRef(function CharacterInput(
     function resize() {
       const fontSize = parseFloat(getComputedStyle(element).fontSize) || 26;
       setColumns(
-        Math.max(1, Math.floor(element.clientWidth / (fontSize * 1.08))),
+        Math.max(1, Math.floor(element.clientWidth / (fontSize * CELL_RATIO))),
       );
     }
     resize();

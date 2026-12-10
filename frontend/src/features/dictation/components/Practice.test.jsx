@@ -168,6 +168,13 @@ it("fetches and displays the answer and pinyin only after an explicit reveal, an
     screen.getByRole("region", { name: "Đáp án tham khảo" }).textContent,
   ).toContain("我今天去学校");
   expect(screen.getByText("wǒ jīn tiān qù xué xiào")).toBeTruthy();
+  // Aligned pinyin is shown above each character; the plain line stays for screen readers.
+  expect(
+    [...container.querySelectorAll(".ruby-answer ruby")].map(
+      (node) => `${node.firstChild.textContent}:${node.querySelector("rt").textContent}`,
+    ),
+  ).toEqual(["我:wǒ", "今:jīn", "天:tiān", "去:qù", "学:xué", "校:xiào"]);
+  expect(container.querySelector(".pinyin").classList.contains("sr-only")).toBe(true);
   fireEvent.click(screen.getByRole("button", { name: "Ẩn đáp án" }));
   expect(screen.queryByRole("region", { name: "Đáp án tham khảo" })).toBeNull();
   expect(container.querySelector(".pinyin")).toBeNull();
