@@ -107,8 +107,12 @@ const CharacterInput = forwardRef(function CharacterInput(
           {Array.from({ length: count }, (_, index) => {
             const item = feedback?.[index];
             const text = characters[index];
+            const gapAfter =
+              !!result?.grading.gapAtEnd && index === characters.length - 1;
             const label = item
-              ? `${item.type === "correct" ? "Đúng" : "Chưa đúng"}: ${item.actual}`
+              ? `${item.type === "correct" ? "Đúng" : "Chưa đúng"}: ${item.actual}` +
+                (item.gapBefore ? " · thiếu chữ phía trước" : "") +
+                (gapAfter ? " · thiếu chữ phía sau" : "")
               : undefined;
             const activeCaret =
               focused &&
@@ -120,6 +124,12 @@ const CharacterInput = forwardRef(function CharacterInput(
                 className={`character-slot ${item?.type ?? "ungraded"} ${activeCaret ? "has-caret" : ""} ${caret >= count ? "caret-at-end" : ""}`}
                 aria-label={label}
               >
+                {item?.gapBefore && (
+                  <span className="missing-mark before" aria-hidden="true" />
+                )}
+                {gapAfter && (
+                  <span className="missing-mark after" aria-hidden="true" />
+                )}
                 <span className="character-glyph" aria-hidden={!!result}>
                   {text || "\u00a0"}
                 </span>
@@ -194,7 +204,7 @@ const CharacterInput = forwardRef(function CharacterInput(
         {composing
           ? "Đang chọn chữ từ bộ gõ…"
           : result
-            ? "Xanh: đúng · Đỏ: chưa đúng vị trí · Bạn có thể sửa và kiểm tra lại"
+            ? "Xanh: đúng · Đỏ: chưa đúng · Vạch vàng: thiếu chữ · Bạn có thể sửa và kiểm tra lại"
             : "Chạm vào các ô để viết · Bỏ qua dấu câu và khoảng trắng"}
       </p>
       {error && (

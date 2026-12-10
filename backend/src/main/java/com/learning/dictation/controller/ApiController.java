@@ -2,7 +2,7 @@ package com.learning.dictation.controller;
 
 import com.learning.dictation.dto.request.SubmissionRequest;
 import com.learning.dictation.dto.response.AnswerResponse;
-import com.learning.dictation.dto.response.AttemptResponse;
+import com.learning.dictation.dto.response.AttemptPageResponse;
 import com.learning.dictation.dto.response.CatalogResponse;
 import com.learning.dictation.dto.response.LessonPageResponse;
 import com.learning.dictation.dto.response.LessonResponse;
@@ -10,15 +10,16 @@ import com.learning.dictation.dto.response.SubmissionResponse;
 import com.learning.dictation.service.AttemptService;
 import com.learning.dictation.service.AudioSource;
 import com.learning.dictation.service.LessonService;
+import com.learning.dictation.web.PracticeOwners;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import java.io.IOException;
-import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -65,12 +66,14 @@ public class ApiController {
     }
 
     @PostMapping("/lessons/{id}/attempts")
-    public ResponseEntity<SubmissionResponse> submit(@PathVariable String id, @Valid @RequestBody SubmissionRequest submission, HttpSession session) {
-        return ResponseEntity.ok(attempts.submit(id, submission.getAnswer(), session.getId()));
+    public ResponseEntity<SubmissionResponse> submit(@PathVariable String id, @Valid @RequestBody SubmissionRequest submission,
+            HttpSession session, Authentication authentication) {
+        return ResponseEntity.ok(attempts.submit(id, submission.getAnswer(), PracticeOwners.resolve(session, authentication)));
     }
 
     @GetMapping("/attempts")
-    public ResponseEntity<List<AttemptResponse>> history(HttpSession session) {
-        return ResponseEntity.ok(attempts.history(session.getId()));
+    public ResponseEntity<AttemptPageResponse> history(@RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size, HttpSession session, Authentication authentication) {
+        return ResponseEntity.ok(attempts.history(PracticeOwners.resolve(session, authentication), page, size));
     }
 }

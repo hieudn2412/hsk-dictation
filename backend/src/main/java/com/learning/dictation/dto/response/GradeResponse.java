@@ -9,4 +9,6 @@ public class GradeResponse {
     boolean correct;
     int editDistance;
     List<CharacterFeedbackResponse> characters;
+    /** Missing characters after the last typed one (content not disclosed). */
+    boolean gapAtEnd;
 }

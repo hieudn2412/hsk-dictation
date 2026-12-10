@@ -18,6 +18,12 @@ export default function Icon({ name, size = 20, ...props }) {
     ),
     list: <path d="M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01" />,
     close: <path d="m6 6 12 12M18 6 6 18" />,
+    user: (
+      <>
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" />
+      </>
+    ),
     previous: <path d="m14 6-6 6 6 6" />,
     next: <path d="m10 6 6 6-6 6" />,
     headphones: (

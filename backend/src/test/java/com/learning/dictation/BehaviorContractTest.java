@@ -1,5 +1,6 @@
 package com.learning.dictation;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static com.learning.dictation.TestDataset.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -71,18 +72,18 @@ class BehaviorContractTest {
     @Test void preservesValidationBeforeLookupAndLookupBeforeNormalizedAnswerCheck() throws Exception {
         long previous = attempts.count();
         for (String id : new String[]{"missing", PENDING_ID}) {
-            mvc.perform(post("/api/lessons/" + id + "/attempts").contentType(MediaType.APPLICATION_JSON).content("{}"))
+            mvc.perform(post("/api/lessons/" + id + "/attempts").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{}"))
                     .andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Câu trả lời cần từ 1 đến 256 ký tự"));
             for (String answer : new String[]{"，！", ANSWER}) {
-                mvc.perform(post("/api/lessons/" + id + "/attempts").contentType(MediaType.APPLICATION_JSON)
+                mvc.perform(post("/api/lessons/" + id + "/attempts").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                                 .content(mapper.writeValueAsString(java.util.Map.of("answer", answer))))
                         .andExpect(status().isNotFound()).andExpect(jsonPath("$.message").value("Không tìm thấy bài"));
             }
         }
-        mvc.perform(post("/api/lessons/" + VISIBLE_ID + "/attempts").contentType(MediaType.APPLICATION_JSON).content("{\"answer\":\"，！\"}"))
+        mvc.perform(post("/api/lessons/" + VISIBLE_ID + "/attempts").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{\"answer\":\"，！\"}"))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Hãy nhập ít nhất một chữ"));
         for (String payload : new String[]{"{", "null", "{\"answer\":[]}"}) {
-            mvc.perform(post("/api/lessons/" + VISIBLE_ID + "/attempts").contentType(MediaType.APPLICATION_JSON).content(payload))
+            mvc.perform(post("/api/lessons/" + VISIBLE_ID + "/attempts").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(payload))
                     .andExpect(status().isBadRequest());
         }
         assertThat(attempts.count()).isEqualTo(previous);
@@ -92,22 +93,34 @@ class BehaviorContractTest {
         MockHttpSession session = new MockHttpSession();
         Instant start = Instant.parse("2020-01-01T00:00:00Z");
         for (int index = 0; index < 21; index++) {
-            JsonNode result = mapper.readTree(mvc.perform(post("/api/lessons/" + VISIBLE_ID + "/attempts").session(session)
+            JsonNode result = mapper.readTree(mvc.perform(post("/api/lessons/" + VISIBLE_ID + "/attempts").with(csrf()).session(session)
                             .contentType(MediaType.APPLICATION_JSON).content("{\"answer\":\"我今天去学校\"}"))
                     .andExpect(status().isOk()).andReturn().getResponse().getContentAsString());
             assertThat(fields(result)).containsExactlyInAnyOrder("attempt", "grading");
-            assertThat(fields(result.get("grading"))).containsExactlyInAnyOrder("score", "correct", "editDistance", "characters");
-            assertThat(fields(result.at("/grading/characters/0"))).containsExactlyInAnyOrder("type", "actual");
+            assertThat(fields(result.get("grading"))).containsExactlyInAnyOrder("score", "correct", "editDistance", "characters", "gapAtEnd");
+            assertThat(fields(result.at("/grading/characters/0"))).containsExactlyInAnyOrder("type", "actual", "gapBefore");
             jdbc.update("update attempt set created_at = ? where id = ?", Timestamp.from(start.plusSeconds(index)), result.at("/attempt/id").asText());
         }
-        JsonNode history = mapper.readTree(mvc.perform(get("/api/attempts").session(session)).andExpect(status().isOk())
+        JsonNode page = mapper.readTree(mvc.perform(get("/api/attempts?size=50").session(session)).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString());
+        assertThat(fields(page)).containsExactlyInAnyOrder("items", "totalElements", "totalPages", "page", "size");
+        assertThat(page.get("totalElements").asLong()).isEqualTo(20);
+        JsonNode history = page.get("items");
         assertThat(history.size()).isEqualTo(20);
         for (int index = 0; index < 20; index++) {
             assertThat(fields(history.get(index))).containsExactlyInAnyOrder("id", "lessonId", "submittedAnswer", "score", "correct", "createdAt");
             assertThat(Instant.parse(history.get(index).get("createdAt").asText())).isEqualTo(start.plusSeconds(20 - index));
         }
-        mvc.perform(get("/api/attempts").session(new MockHttpSession())).andExpect(jsonPath("$.length()").value(0));
+        // Guest history pages through the same capped 20 attempts.
+        JsonNode second = mapper.readTree(mvc.perform(get("/api/attempts?page=1&size=8").session(session))
+                .andReturn().getResponse().getContentAsString());
+        assertThat(second.get("items").size()).isEqualTo(8);
+        assertThat(second.get("totalPages").asInt()).isEqualTo(3);
+        assertThat(Instant.parse(second.at("/items/0/createdAt").asText())).isEqualTo(start.plusSeconds(12));
+        for (String invalid : new String[]{"page=-1", "size=0", "size=51", "page=x"}) {
+            mvc.perform(get("/api/attempts?" + invalid).session(session)).andExpect(status().isBadRequest());
+        }
+        mvc.perform(get("/api/attempts").session(new MockHttpSession())).andExpect(jsonPath("$.totalElements").value(0));
     }
 
     @Test void preservesAudioRangeEtagAndMissingFileResponse() throws Exception {
@@ -159,7 +172,9 @@ class BehaviorContractTest {
             lessons.deleteAllInBatch();
             mvc.perform(get("/api/catalog")).andExpect(status().isOk()).andExpect(jsonPath("$.totalLessons").value(0))
                     .andExpect(jsonPath("$.hskLevels[0].level").value(1)).andExpect(jsonPath("$.hskLevels[0].count").value(0))
-                    .andExpect(jsonPath("$.hskLevels[1].level").value(2)).andExpect(jsonPath("$.hskLevels[1].count").value(0));
+                    .andExpect(jsonPath("$.hskLevels[1].level").value(2)).andExpect(jsonPath("$.hskLevels[1].count").value(0))
+                    .andExpect(jsonPath("$.bandCounts.length()").value(6))
+                    .andExpect(jsonPath("$.bandCounts[*].count", org.hamcrest.Matchers.everyItem(org.hamcrest.Matchers.is(0))));
         } finally { lessons.saveAll(saved); }
     }
 

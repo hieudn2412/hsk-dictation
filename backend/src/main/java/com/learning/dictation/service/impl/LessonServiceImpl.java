@@ -2,6 +2,7 @@ package com.learning.dictation.service.impl;
 
 import com.learning.dictation.config.DatasetSettings;
 import com.learning.dictation.dto.response.AnswerResponse;
+import com.learning.dictation.dto.response.BandCountResponse;
 import com.learning.dictation.dto.response.CatalogResponse;
 import com.learning.dictation.dto.response.HskLevelResponse;
 import com.learning.dictation.dto.response.LessonPageResponse;
@@ -17,6 +18,7 @@ import com.learning.dictation.service.LessonService;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -33,6 +35,7 @@ public class LessonServiceImpl implements LessonService {
     private final LessonLookup lookup;
     private final LessonMapper mapper;
     private final DatasetSettings settings;
+    private static final List<String> BANDS = List.of("short", "medium", "long");
 
     @Override
     public CatalogResponse catalog() {
@@ -40,12 +43,27 @@ public class LessonServiceImpl implements LessonService {
         List<HskLevelResponse> levels = List.of(new HskLevelResponse(1, counts.getLevel1()), new HskLevelResponse(2, counts.getLevel2()));
         return new CatalogResponse(counts.getTotal(), settings.isIncludePending(), settings.getSourceName(),
                 settings.getSourceLicense(), settings.getSourceUrl(), settings.getSourceAttribution(), "3.0", levels,
-                "project_transcription");
+                "project_transcription", bandCounts());
+    }
+
+    /** Every level × band pair, including zero counts, so clients can disable empty filters. */
+    private List<BandCountResponse> bandCounts() {
+        List<LessonRepository.BandCount> rows = lessons.countBands(settings.isIncludePending());
+        List<BandCountResponse> result = new ArrayList<>();
+        for (int level : new int[]{1, 2}) {
+            for (String band : BANDS) {
+                long total = rows.stream()
+                        .filter(row -> row.getHskLevel() != null && row.getHskLevel() == level && band.equals(row.getBand()))
+                        .mapToLong(LessonRepository.BandCount::getTotal).sum();
+                result.add(new BandCountResponse(level, band, total));
+            }
+        }
+        return result;
     }
 
     @Override
     public LessonPageResponse browse(int page, int size, String band, String hskLevel) {
-        if (page < 0 || size < 1 || size > 50 || (band != null && !List.of("short", "medium", "long").contains(band))
+        if (page < 0 || size < 1 || size > 50 || (band != null && !BANDS.contains(band))
                 || (hskLevel != null && !List.of("1", "2").contains(hskLevel))) {
             throw new InvalidLessonQueryException();
         }

@@ -55,6 +55,14 @@ export default function LessonPicker({
     return () => controller.abort();
   }, [page, band, pageSize, hskLevel]);
 
+  // Lessons per length band for the chosen level; undefined until the catalog reports band counts.
+  function bandCount(value) {
+    if (!value || !catalog?.bandCounts) return undefined;
+    return catalog.bandCounts
+      .filter((row) => row.band === value && (!hskLevel || row.hskLevel === hskLevel))
+      .reduce((total, row) => total + row.count, 0);
+  }
+
   return (
     <>
       <div className="filter-label">TRÌNH ĐỘ · HSK 3.0</div>
@@ -71,18 +79,25 @@ export default function LessonPicker({
       {catalogError && <p role="alert" className="error">Không tải được số bài theo cấp: {catalogError}</p>}
       <div className="filter-label">ĐỘ DÀI CÂU</div>
       <div className="dialog-filters" role="group" aria-label="Độ dài câu">
-        {bands.map((item) => (
-          <button
-            key={item.value}
-            aria-pressed={band === item.value}
-            onClick={() => {
-              setBand(item.value);
-              setPage(0);
-            }}
-          >
-            {item.label}
-          </button>
-        ))}
+        {bands.map((item) => {
+          const count = bandCount(item.value);
+          const empty = count === 0 && band !== item.value;
+          return (
+            <button
+              key={item.value}
+              aria-pressed={band === item.value}
+              disabled={empty}
+              title={empty ? "Chưa có câu ở nhóm này" : undefined}
+              onClick={() => {
+                setBand(item.value);
+                setPage(0);
+              }}
+            >
+              {item.label}
+              {count !== undefined && <small> {count}</small>}
+            </button>
+          );
+        })}
         <span>{loading ? "…" : (data?.totalElements ?? 0)} câu</span>
       </div>
       {loading ? (

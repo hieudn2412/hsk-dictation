@@ -6,6 +6,7 @@ import http.cookiejar
 import json
 from pathlib import Path
 import urllib.error
+import urllib.parse
 import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 def main():
@@ -13,11 +14,18 @@ def main():
     parser.add_argument("--base-url", default="http://127.0.0.1:8080")
     args = parser.parse_args()
     rows = json.loads((ROOT / "data/processed/hsk3/lessons.json").read_text(encoding="utf-8"))["lessons"]
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    def csrf_headers():
+        # Spring Security sets XSRF-TOKEN on every response; POSTs must echo it in X-XSRF-TOKEN.
+        token = next((cookie.value for cookie in jar if cookie.name == "XSRF-TOKEN"), None)
+        assert token, "Backend did not issue an XSRF-TOKEN cookie"
+        return {"X-XSRF-TOKEN": urllib.parse.unquote(token)}
     def request(path, body=None, headers=None):
         data = None if body is None else json.dumps(body).encode("utf-8")
+        extra = {**(csrf_headers() if data is not None else {}), **(headers or {})}
         return opener.open(urllib.request.Request(args.base_url + "/api" + path, data=data,
-            headers={"Content-Type": "application/json", **(headers or {})}), timeout=15)
+            headers={"Content-Type": "application/json", **extra}), timeout=15)
     def api(path, body=None):
         with request(path, body) as response: return json.load(response)
     def fails(path, status):
@@ -32,7 +40,12 @@ def main():
     assert catalog["source"] == "HSK 3.0" and catalog["hskVersion"] == "3.0"
     assert catalog["totalLessons"] == 30
     assert catalog["hskLevels"] == [{"level":1,"count":15},{"level":2,"count":15}]
-    assert api("/attempts") == []
+    expected_bands = [{"hskLevel": level, "band": band,
+                       "count": sum(1 for r in rows if r["hsk_level"] == level and r["length_band"] == band)}
+                      for level in [1, 2] for band in ["short", "medium", "long"]]
+    assert catalog["bandCounts"] == expected_bands, catalog["bandCounts"]
+    assert api("/auth/me") == {"user": None, "googleEnabled": catalog_google_enabled(api)}
+    assert api("/attempts")["totalElements"] == 0
     safe(api("/lessons"))
     for level in [1, 2]:
         for band in ["", "short", "medium", "long"]:
@@ -69,15 +82,34 @@ def main():
         incorrect = api(prefix + "/attempts", {"answer": row["answer_normalized"][1:]})
         safe(incorrect)
         assert not incorrect["grading"]["correct"] and incorrect["grading"]["editDistance"] == 1
-    history = api("/attempts")
-    assert len(history) == 20 and all(item["lessonId"].startswith("HSK3_") for item in history)
+        # The missing first character is a gap before the first typed one; the rest stays green.
+        marks = incorrect["grading"]["characters"]
+        assert marks[0]["gapBefore"] and all(m["type"] == "correct" for m in marks), marks
+        assert not incorrect["grading"]["gapAtEnd"]
+    history = api("/attempts?size=50")
+    assert history["totalElements"] == 20 and len(history["items"]) == 20
+    assert all(item["lessonId"].startswith("HSK3_") for item in history["items"])
+    assert [item["id"] for item in api("/attempts?page=1&size=10")["items"]] == [item["id"] for item in history["items"][10:]]
+    for invalid in ["page=-1", "size=0", "size=51"]:
+        fails("/attempts?" + invalid, 400)
     with urllib.request.urlopen(args.base_url + "/api/attempts",timeout=15) as response:
-        assert json.load(response) == [], "Session history leaked"
+        assert json.load(response)["totalElements"] == 0, "Session history leaked"
+    try:
+        urllib.request.urlopen(urllib.request.Request(args.base_url + "/api" + "/lessons/" + rows[0]["id"] + "/attempts",
+            data=b'{"answer":"x"}', headers={"Content-Type": "application/json"}), timeout=15)
+    except urllib.error.HTTPError as error: assert error.code == 403, error.code
+    else: raise AssertionError("POST without CSRF token was accepted")
     report = {"dataset":"HSK 3.0","checked_lessons":30,"hsk_levels":{"1":15,"2":15},
         "audio_range_and_checksum":"passed","answers_and_pinyin":"passed","correct_and_incorrect_grades":"passed",
         "session_history":"passed","level_length_pagination":"passed","invalid_inputs":"passed",
-        "answer_hiding":"passed","removed_bznsyp_ids_404":len(old_ids)}
+        "answer_hiding":"passed","csrf_required":"passed","band_counts":"passed","aligned_feedback":"passed",
+        "removed_bznsyp_ids_404":len(old_ids)}
     (ROOT / "artifacts").mkdir(exist_ok=True)
     (ROOT / "artifacts/hsk3-api-check.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2))
+def catalog_google_enabled(api):
+    # Google sign-in depends on local credentials; the check accepts either state but requires a boolean.
+    value = api("/auth/me")["googleEnabled"]
+    assert isinstance(value, bool)
+    return value
 if __name__ == "__main__": main()

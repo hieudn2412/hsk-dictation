@@ -103,6 +103,47 @@ describe("checked feedback", () => {
     expect(container.innerHTML).not.toContain("好");
   });
 
+  it("marks missing characters as gaps aligned with the score, without revealing them", () => {
+    const result = {
+      grading: {
+        gapAtEnd: false,
+        characters: [
+          { type: "correct", actual: "我", gapBefore: false },
+          { type: "correct", actual: "天", gapBefore: true },
+          { type: "correct", actual: "去", gapBefore: false },
+          { type: "correct", actual: "学", gapBefore: false },
+          { type: "incorrect", actual: "效", gapBefore: false },
+        ],
+      },
+    };
+    const { container } = render(<Harness value="我天去学效" result={result} />);
+    expect(container.querySelectorAll(".correct")).toHaveLength(4);
+    expect(container.querySelectorAll(".incorrect")).toHaveLength(1);
+    const gaps = container.querySelectorAll(".missing-mark");
+    expect(gaps).toHaveLength(1);
+    expect(gaps[0].classList.contains("before")).toBe(true);
+    expect(gaps[0].closest(".character-slot").textContent).toBe("天");
+    expect(container.innerHTML).not.toContain("今");
+    expect(container.innerHTML).not.toContain("校");
+  });
+
+  it("marks a gap after the last typed character when the sentence ends early", () => {
+    const result = {
+      grading: {
+        gapAtEnd: true,
+        characters: [
+          { type: "correct", actual: "我", gapBefore: false },
+          { type: "correct", actual: "今", gapBefore: false },
+        ],
+      },
+    };
+    const { container } = render(<Harness value="我今" result={result} />);
+    const gaps = container.querySelectorAll(".missing-mark.after");
+    expect(gaps).toHaveLength(1);
+    expect(gaps[0].closest(".character-slot").textContent).toBe("今");
+    expect(gaps[0].closest(".character-slot").getAttribute("aria-label")).toContain("thiếu chữ phía sau");
+  });
+
   it("uses the same punctuation and spacing policy without merging distinct Hanzi", () => {
     expect(normalizeInput(" 你好，世界！２０　个 ")).toBe("你好世界20个");
     expect(normalizeInput("他")).not.toBe(normalizeInput("她"));

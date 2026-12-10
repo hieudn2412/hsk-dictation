@@ -16,7 +16,7 @@ public class ApiConfiguration implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**").allowedOrigins(origins).allowedMethods("GET", "POST")
-                .allowedHeaders("Content-Type", "Range").exposedHeaders("Content-Range", "Accept-Ranges")
+                .allowedHeaders("Content-Type", "Range", "X-XSRF-TOKEN").exposedHeaders("Content-Range", "Accept-Ranges")
                 .allowCredentials(true);
     }
 }

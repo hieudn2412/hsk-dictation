@@ -14,6 +14,7 @@ import com.learning.dictation.repository.AttemptRepository;
 import com.learning.dictation.repository.LessonRepository;
 import com.learning.dictation.service.GradingService;
 import com.learning.dictation.service.LessonLookup;
+import com.learning.dictation.service.PracticeOwner;
 import com.learning.dictation.service.impl.AttemptServiceImpl;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -31,9 +32,9 @@ class AttemptServiceTest {
 
     @Test void rejectsMissingLessonAndNormalizedEmptyAnswerBeforeAnyWrite() {
         when(lessons.findById(VISIBLE_ID)).thenReturn(Optional.empty());
-        assertThatThrownBy(() -> service.submit(VISIBLE_ID, "，！", "session")).isInstanceOf(LessonNotFoundException.class);
+        assertThatThrownBy(() -> service.submit(VISIBLE_ID, "，！", PracticeOwner.guest("session"))).isInstanceOf(LessonNotFoundException.class);
         when(lessons.findById(VISIBLE_ID)).thenReturn(Optional.of(visible()));
-        assertThatThrownBy(() -> service.submit(VISIBLE_ID, "，！", "session")).isInstanceOf(InvalidAnswerException.class);
+        assertThatThrownBy(() -> service.submit(VISIBLE_ID, "，！", PracticeOwner.guest("session"))).isInstanceOf(InvalidAnswerException.class);
         verifyNoInteractions(attempts);
     }
 
@@ -41,16 +42,34 @@ class AttemptServiceTest {
         when(lessons.findById(VISIBLE_ID)).thenReturn(Optional.of(visible()));
         DataIntegrityViolationException failure = new DataIntegrityViolationException("write failed");
         when(attempts.save(any())).thenThrow(failure);
-        assertThatThrownBy(() -> service.submit(VISIBLE_ID, ANSWER, "session")).isSameAs(failure);
+        assertThatThrownBy(() -> service.submit(VISIBLE_ID, ANSWER, PracticeOwner.guest("session"))).isSameAs(failure);
     }
 
-    @Test void preservesPositionFeedbackSeparatelyFromEditAlignment() {
+    @Test void colorsFollowEditAlignmentAndMarkTheMissingGapWithoutRevealingIt() {
         when(lessons.findById(VISIBLE_ID)).thenReturn(Optional.of(visible()));
         when(attempts.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
-        var result = service.submit(VISIBLE_ID, "我天去学效", "session");
+        var result = service.submit(VISIBLE_ID, "我天去学效", PracticeOwner.guest("session"));
         assertThat(result.getGrading().getEditDistance()).isEqualTo(2);
         assertThat(result.getGrading().getCharacters()).extracting(item -> item.getType())
-                .containsExactly("correct", "incorrect", "incorrect", "incorrect", "incorrect");
+                .containsExactly("correct", "correct", "correct", "correct", "incorrect");
+        assertThat(result.getGrading().getCharacters()).extracting(item -> item.isGapBefore())
+                .containsExactly(false, true, false, false, false);
+        assertThat(result.getGrading().getCharacters()).extracting(item -> item.getActual())
+                .containsExactly("我", "天", "去", "学", "效");
+        assertThat(result.getGrading().isGapAtEnd()).isFalse();
         assertThat(result.getAttempt().getSubmittedAnswer()).isEqualTo("我天去学效");
+    }
+
+    @Test void reportsMissingTailAsGapAtEndAndExtraCharactersAsIncorrect() {
+        when(lessons.findById(VISIBLE_ID)).thenReturn(Optional.of(visible()));
+        when(attempts.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
+        var shortAnswer = service.submit(VISIBLE_ID, "我今天", PracticeOwner.guest("session")).getGrading();
+        assertThat(shortAnswer.getCharacters()).extracting(item -> item.getType()).containsOnly("correct");
+        assertThat(shortAnswer.isGapAtEnd()).isTrue();
+        var extra = service.submit(VISIBLE_ID, "我今天啊去学校", PracticeOwner.guest("session")).getGrading();
+        assertThat(extra.getCharacters()).extracting(item -> item.getType())
+                .containsExactly("correct", "correct", "correct", "incorrect", "correct", "correct", "correct");
+        assertThat(extra.isGapAtEnd()).isFalse();
+        assertThat(extra.getCharacters()).noneMatch(item -> item.isGapBefore());
     }
 }

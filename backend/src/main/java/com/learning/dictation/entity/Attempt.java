@@ -15,8 +15,11 @@ import lombok.NoArgsConstructor;
 public class Attempt {
     @Id
     private String id;
+    /** Guest practice key of the browser session (column name kept for existing databases). */
     @Column(nullable = false)
     private String sessionId;
+    /** Account that owns the attempt; null while practising as a guest. */
+    private String userId;
     private String lessonId;
     @Column(length = 512)
     private String submittedAnswer;
@@ -24,9 +27,10 @@ public class Attempt {
     private boolean correct;
     private Instant createdAt;
 
-    public Attempt(String sessionId, String lessonId, String answer, int score, boolean correct) {
+    public Attempt(String sessionId, String userId, String lessonId, String answer, int score, boolean correct) {
         this.id = UUID.randomUUID().toString();
         this.sessionId = sessionId;
+        this.userId = userId;
         this.lessonId = lessonId;
         this.submittedAnswer = answer;
         this.score = score;

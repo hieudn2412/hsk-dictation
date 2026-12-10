@@ -14,7 +14,7 @@ public class ApiErrors {
         return ResponseEntity.status(404).body(new ErrorResponse(error.getMessage()));
     }
 
-    @ExceptionHandler({InvalidLessonQueryException.class, InvalidAnswerException.class})
+    @ExceptionHandler({InvalidLessonQueryException.class, InvalidAnswerException.class, InvalidPageException.class})
     ResponseEntity<ErrorResponse> badRequest(RuntimeException error) {
         return ResponseEntity.badRequest().body(new ErrorResponse(error.getMessage()));
     }

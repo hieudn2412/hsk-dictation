@@ -1,5 +1,6 @@
 package com.learning.dictation;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import com.learning.dictation.repository.LessonRepository;
 import com.learning.dictation.service.DatasetImporter;
 
@@ -67,7 +68,7 @@ class ApiIntegrationTest {
     @Test
     void gradesAndIsolatesHistoryBySession() throws Exception {
         MockHttpSession session = new MockHttpSession();
-        mvc.perform(post("/api/lessons/HSK3_L1_TEST_Q01_T01/attempts").session(session)
+        mvc.perform(post("/api/lessons/HSK3_L1_TEST_Q01_T01/attempts").with(csrf()).session(session)
                         .contentType(MediaType.APPLICATION_JSON).content("{\"answer\":\"我今天，去学校！\"}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.grading.score").value(100))
                 .andExpect(jsonPath("$.grading.correct").value(true))
@@ -75,20 +76,23 @@ class ApiIntegrationTest {
                 .andExpect(jsonPath("$.pinyin").doesNotExist())
                 .andExpect(jsonPath("$.grading.characters[0].type").value("correct"))
                 .andExpect(jsonPath("$.grading.characters[0].expected").doesNotExist());
-        mvc.perform(get("/api/attempts").session(session)).andExpect(jsonPath("$.length()").value(1));
-        mvc.perform(get("/api/attempts").session(new MockHttpSession())).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(get("/api/attempts").session(session)).andExpect(jsonPath("$.totalElements").value(1));
+        mvc.perform(get("/api/attempts").session(new MockHttpSession())).andExpect(jsonPath("$.totalElements").value(0));
     }
 
     @Test
     void checksEachEnteredPositionWithoutRevealingTheAnswer() throws Exception {
-        // Missing 今 must not shift the following characters into green positions or reveal it.
-        String response = mvc.perform(post("/api/lessons/HSK3_L1_TEST_Q01_T01/attempts")
+        // Missing 今 is aligned like the score: later characters stay green, the gap is flagged, 今 is never sent.
+        String response = mvc.perform(post("/api/lessons/HSK3_L1_TEST_Q01_T01/attempts").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON).content("{\"answer\":\"我天去学效\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.grading.characters.length()").value(5))
                 .andExpect(jsonPath("$.grading.characters[0].type").value("correct"))
-                .andExpect(jsonPath("$.grading.characters[1].type").value("incorrect"))
+                .andExpect(jsonPath("$.grading.characters[1].type").value("correct"))
+                .andExpect(jsonPath("$.grading.characters[1].gapBefore").value(true))
+                .andExpect(jsonPath("$.grading.characters[4].type").value("incorrect"))
                 .andExpect(jsonPath("$.grading.characters[4].actual").value("效"))
+                .andExpect(jsonPath("$.grading.gapAtEnd").value(false))
                 .andExpect(jsonPath("$.correctAnswer").doesNotExist())
                 .andExpect(jsonPath("$.pinyin").doesNotExist())
                 .andExpect(jsonPath("$.grading.differences").doesNotExist())
@@ -115,12 +119,12 @@ class ApiIntegrationTest {
     void rejectsMissingNullAndBlankDtoAnswersWithoutCreatingHistory() throws Exception {
         MockHttpSession session = new MockHttpSession();
         for (String payload : new String[]{"{}", "{\"answer\":null}", "{\"answer\":\"\"}", "{\"answer\":\"  \"}"}) {
-            mvc.perform(post("/api/lessons/HSK3_L1_TEST_Q01_T01/attempts").session(session)
+            mvc.perform(post("/api/lessons/HSK3_L1_TEST_Q01_T01/attempts").with(csrf()).session(session)
                             .contentType(MediaType.APPLICATION_JSON).content(payload))
                     .andExpect(status().isBadRequest())
                     .andExpect(content().json("{\"message\":\"Câu trả lời cần từ 1 đến 256 ký tự\"}"));
         }
-        mvc.perform(get("/api/attempts").session(session)).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(get("/api/attempts").session(session)).andExpect(jsonPath("$.totalElements").value(0));
     }
 
     @Test
@@ -128,9 +132,9 @@ class ApiIntegrationTest {
         mvc.perform(get("/api/lessons?band=unknown")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/lessons?page=-1")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/lessons/missing")).andExpect(status().isNotFound());
-        mvc.perform(post("/api/lessons/HSK3_L1_TEST_Q01_T01/attempts").contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post("/api/lessons/HSK3_L1_TEST_Q01_T01/attempts").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"answer\":\"，！\"}")).andExpect(status().isBadRequest());
-        mvc.perform(post("/api/lessons/HSK3_L1_TEST_Q01_T01/attempts").contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post("/api/lessons/HSK3_L1_TEST_Q01_T01/attempts").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"answer\":\"" + "你".repeat(257) + "\"}")).andExpect(status().isBadRequest());
     }
 }

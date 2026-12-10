@@ -1,5 +1,6 @@
 package com.learning.dictation;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static com.learning.dictation.TestDataset.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -32,7 +33,7 @@ class PendingVisibilityTest {
                 .andExpect(jsonPath("$.hskLevels[1].count").value(2));
         mvc.perform(get("/api/lessons?hskLevel=2")).andExpect(jsonPath("$.totalElements").value(2));
         mvc.perform(get("/api/lessons/" + PENDING_ID)).andExpect(status().isOk());
-        mvc.perform(post("/api/lessons/" + PENDING_ID + "/attempts").contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post("/api/lessons/" + PENDING_ID + "/attempts").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"answer\":\"我今天去学校\"}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.grading.correct").value(true));
     }

@@ -67,7 +67,18 @@ class HskIntegrationTest {
                 .andExpect(jsonPath("$.hskLevels[0].level").value(1))
                 .andExpect(jsonPath("$.hskLevels[0].count").value(2))
                 .andExpect(jsonPath("$.hskLevels[1].count").value(2))
-                .andExpect(jsonPath("$.transcriptOrigin").value("project_transcription"));
+                .andExpect(jsonPath("$.transcriptOrigin").value("project_transcription"))
+                // Every level × band pair is reported (zeros included) and pending lessons are not counted.
+                .andExpect(jsonPath("$.bandCounts.length()").value(6))
+                .andExpect(jsonPath("$.bandCounts[0].hskLevel").value(1))
+                .andExpect(jsonPath("$.bandCounts[0].band").value("short"))
+                .andExpect(jsonPath("$.bandCounts[0].count").value(2))
+                .andExpect(jsonPath("$.bandCounts[2].band").value("long"))
+                .andExpect(jsonPath("$.bandCounts[2].count").value(0))
+                .andExpect(jsonPath("$.bandCounts[3].hskLevel").value(2))
+                .andExpect(jsonPath("$.bandCounts[3].count").value(1))
+                .andExpect(jsonPath("$.bandCounts[5].band").value("long"))
+                .andExpect(jsonPath("$.bandCounts[5].count").value(1));
     }
 
     @Test

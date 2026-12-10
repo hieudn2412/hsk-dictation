@@ -2,13 +2,17 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { beforeEach, expect, it, vi } from "vitest";
 import App from "./App.jsx";
 import { api } from "../features/dictation/api/index.js";
+import { api as authApi } from "../features/auth/api/index.js";
 
 vi.mock("../features/dictation/api/index.js", () => ({ api: vi.fn() }));
+vi.mock("../features/auth/api/index.js", () => ({ api: vi.fn() }));
+const guest = { user: null, googleEnabled: false };
 const catalog = { source: "HSK 3.0", hskVersion: "3.0", totalLessons: 30,
   sourceUrl: "https://www.chinesetest.cn/", attribution: "CTI / CLEC",
   hskLevels: [{level: 1, count: 15}, {level: 2, count: 15}] };
 function browse(path) {
   if (path === "/catalog") return catalog;
+  if (path.startsWith("/attempts")) return { items: [], totalElements: 0, totalPages: 0, page: 0, size: 5 };
   const query = new URL("http://localhost" + path).searchParams;
   const page = Number(query.get("page") || 0), level = Number(query.get("hskLevel"));
   const rows = [1, 2].flatMap(hskLevel => Array.from({length: 15}, (_, i) => {
@@ -19,7 +23,11 @@ function browse(path) {
   return { items: rows.slice(page*6, page*6+6), totalElements: rows.length,
     totalPages: Math.ceil(rows.length/6), page };
 }
-beforeEach(() => { sessionStorage.clear(); api.mockReset(); api.mockImplementation(async path => browse(path)); });
+beforeEach(() => {
+  sessionStorage.clear(); api.mockReset(); api.mockImplementation(async path => browse(path));
+  authApi.mockReset(); authApi.mockImplementation(async () => guest);
+  window.history.replaceState(null, "", "/");
+});
 const source = container => container.querySelector("audio").getAttribute("src");
 async function openPicker() {
   fireEvent.click(screen.getByRole("button", {name: "Chọn câu"}));
@@ -109,4 +117,166 @@ it("retains a committed level across reloads in the same browser session", async
   const second = render(<App />);
   await screen.findByRole("textbox");
   expect(source(second.container)).toContain("HSK3_L2_TEST_Q01");
+});
+
+it("restores the exact lesson position after a reload in the same browser session", async () => {
+  const first = render(<App />);
+  await screen.findByRole("textbox");
+  for (let i=0; i<6; i++) fireEvent.click(screen.getByRole("button", {name: "Câu sau", exact: true}));
+  await waitFor(() => expect(source(first.container)).toContain("HSK3_L1_TEST_Q07"));
+  fireEvent.click(screen.getByRole("button", {name: "Câu sau", exact: true}));
+  await waitFor(() => expect(source(first.container)).toContain("HSK3_L1_TEST_Q08"));
+  first.unmount();
+  const second = render(<App />);
+  await screen.findByRole("textbox");
+  await waitFor(() => expect(source(second.container)).toContain("HSK3_L1_TEST_Q08"));
+  expect(api.mock.calls.some(([path]) => path.includes("page=1"))).toBe(true);
+});
+
+it("falls back to the first page when a remembered page no longer exists", async () => {
+  sessionStorage.setItem("tingxie:hsk-filter", JSON.stringify({ band: "", hskLevel: 1, page: 9, selected: 3 }));
+  const {container} = render(<App />);
+  await screen.findByRole("textbox");
+  await waitFor(() => expect(source(container)).toContain("HSK3_L1_TEST_Q01"));
+});
+
+it("ignores malformed remembered positions", async () => {
+  sessionStorage.setItem("tingxie:hsk-filter", JSON.stringify({ hskLevel: 2, page: -4, selected: "x" }));
+  const {container} = render(<App />);
+  await screen.findByRole("textbox");
+  expect(source(container)).toContain("HSK3_L2_TEST_Q01");
+});
+
+it("disables length filters that have no lessons for the selected level", async () => {
+  catalog.bandCounts = [1, 2].flatMap(hskLevel => [
+    {hskLevel, band: "short", count: 12}, {hskLevel, band: "medium", count: hskLevel === 1 ? 3 : 0},
+    {hskLevel, band: "long", count: 0}]);
+  try {
+    render(<App />);
+    await screen.findByRole("textbox");
+    await openPicker();
+    const lengths = screen.getByRole("group", {name: "Độ dài câu"});
+    await waitFor(() => expect(within(lengths).getByRole("button", {name: "Dài 0"}).disabled).toBe(true));
+    expect(within(lengths).getByRole("button", {name: "Vừa 3"}).disabled).toBe(false);
+    expect(within(lengths).getByRole("button", {name: "Ngắn 12"}).disabled).toBe(false);
+    chooseLevel(2);
+    await waitFor(() => expect(within(lengths).getByRole("button", {name: "Vừa 0"}).disabled).toBe(true));
+    fireEvent.click(within(screen.getByRole("group", {name: "Trình độ HSK"})).getByRole("button", {name: "Tất cả 30"}));
+    await waitFor(() => expect(within(lengths).getByRole("button", {name: "Vừa 3"}).disabled).toBe(false));
+  } finally { delete catalog.bandCounts; }
+});
+
+const learner = { id: "u1", email: "mai@example.com", displayName: "Mai", passwordLogin: true, googleLinked: false };
+
+it("signs in with email, shows the account and switches history to the account", async () => {
+  let session = { user: null, googleEnabled: true };
+  authApi.mockImplementation(async (path, options) => {
+    if (path === "/auth/login") {
+      expect(options.method).toBe("POST");
+      expect(JSON.parse(options.body)).toEqual({ email: "mai@example.com", password: "matkhau123" });
+      session = { user: learner, googleEnabled: true };
+    }
+    return session;
+  });
+  render(<App />);
+  await screen.findByRole("textbox");
+  fireEvent.click(await screen.findByRole("button", {name: "Đăng nhập"}));
+  const dialog = await screen.findByRole("dialog");
+  expect(within(dialog).getByRole("link", {name: "Tiếp tục với Google"}).getAttribute("href")).toBe("/oauth2/authorization/google");
+  fireEvent.change(within(dialog).getByLabelText("Email"), {target: {value: "mai@example.com"}});
+  fireEvent.change(within(dialog).getByLabelText("Mật khẩu"), {target: {value: "matkhau123"}});
+  fireEvent.click(dialog.querySelector('button[type="submit"]'));
+  const account = await screen.findByRole("button", {name: "Tài khoản Mai"});
+  expect(screen.queryByRole("dialog")).toBeNull();
+  fireEvent.click(screen.getByRole("button", {name: "Lịch sử luyện tập"}));
+  expect(await screen.findByText("0 lượt luyện của tài khoản, trên mọi thiết bị.")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", {name: "Đóng cửa sổ"}));
+  fireEvent.click(account);
+  expect(await screen.findByText("mai@example.com")).toBeTruthy();
+});
+
+it("registers with a display name and keeps the dialog open with the server message on failure", async () => {
+  let session = guest;
+  authApi.mockImplementation(async (path, options) => {
+    if (path === "/auth/register") {
+      const body = JSON.parse(options.body);
+      if (body.email === "dup@example.com") throw new Error("Email này đã được đăng ký");
+      expect(body).toEqual({ email: "new@example.com", password: "matkhau123", displayName: "Lan" });
+      session = { user: { ...learner, email: body.email, displayName: "Lan" }, googleEnabled: false };
+    }
+    return session;
+  });
+  render(<App />);
+  await screen.findByRole("textbox");
+  fireEvent.click(await screen.findByRole("button", {name: "Đăng nhập"}));
+  const dialog = await screen.findByRole("dialog");
+  expect(within(dialog).queryByRole("link", {name: "Tiếp tục với Google"})).toBeNull();
+  fireEvent.click(within(dialog).getByRole("button", {name: "Đăng ký"}));
+  fireEvent.change(within(dialog).getByLabelText("Tên hiển thị"), {target: {value: "Lan"}});
+  fireEvent.change(within(dialog).getByLabelText("Email"), {target: {value: "dup@example.com"}});
+  fireEvent.change(within(dialog).getByLabelText("Mật khẩu"), {target: {value: "matkhau123"}});
+  fireEvent.click(within(dialog).getByRole("button", {name: "Tạo tài khoản"}));
+  expect((await within(dialog).findByRole("alert")).textContent).toBe("Email này đã được đăng ký");
+  fireEvent.change(within(dialog).getByLabelText("Email"), {target: {value: "new@example.com"}});
+  fireEvent.click(within(dialog).getByRole("button", {name: "Tạo tài khoản"}));
+  expect(await screen.findByRole("button", {name: "Tài khoản Lan"})).toBeTruthy();
+});
+
+it("signs out back to guest history", async () => {
+  let session = { user: learner, googleEnabled: false };
+  authApi.mockImplementation(async path => {
+    if (path === "/auth/logout") { session = guest; return null; }
+    return session;
+  });
+  render(<App />);
+  await screen.findByRole("textbox");
+  fireEvent.click(await screen.findByRole("button", {name: "Tài khoản Mai"}));
+  fireEvent.click(await screen.findByRole("button", {name: "Đăng xuất"}));
+  expect(await screen.findByRole("button", {name: "Đăng nhập"})).toBeTruthy();
+  expect(authApi.mock.calls.some(([path, options]) => path === "/auth/logout" && options.method === "POST")).toBe(true);
+  fireEvent.click(screen.getByRole("button", {name: "Lịch sử luyện tập"}));
+  expect(await screen.findByText(/20 lượt gần nhất trong phiên trình duyệt này/)).toBeTruthy();
+});
+
+it("explains a failed Google sign-in and removes the error from the address bar", async () => {
+  window.history.replaceState(null, "", "/?auth_error=google");
+  render(<App />);
+  await screen.findByRole("textbox");
+  expect(screen.getByRole("alert").textContent).toContain("Đăng nhập Google chưa thành công");
+  expect(window.location.search).toBe("");
+  fireEvent.click(screen.getByRole("button", {name: "Đóng"}));
+  expect(screen.queryByText(/Đăng nhập Google chưa thành công/)).toBeNull();
+});
+
+it("keeps practising as a guest when the account service is unreachable", async () => {
+  authApi.mockRejectedValue(new Error("offline"));
+  const {container} = render(<App />);
+  await screen.findByRole("textbox");
+  await waitFor(() => expect(screen.getByRole("button", {name: "Đăng nhập"}).disabled).toBe(false));
+  expect(source(container)).toContain("HSK3_L1_TEST_Q01");
+});
+
+it("pages account history from the server", async () => {
+  authApi.mockImplementation(async () => ({ user: learner, googleEnabled: false }));
+  const attempts = Array.from({length: 12}, (_, i) => ({ id: "a" + i, lessonId: "L", submittedAnswer: "答案" + i,
+    score: 90, correct: false, createdAt: "2026-12-10T07:00:00Z" }));
+  api.mockImplementation(async path => {
+    if (!path.startsWith("/attempts")) return browse(path);
+    const query = new URL("http://localhost" + path).searchParams;
+    const page = Number(query.get("page")), size = Number(query.get("size"));
+    return { items: attempts.slice(page*size, page*size+size), totalElements: 12, totalPages: Math.ceil(12/size), page, size };
+  });
+  render(<App />);
+  await screen.findByRole("textbox");
+  fireEvent.click(screen.getByRole("button", {name: "Lịch sử luyện tập"}));
+  expect(await screen.findByText("答案0")).toBeTruthy();
+  expect(screen.getByText("12 lượt luyện của tài khoản, trên mọi thiết bị.")).toBeTruthy();
+  expect(screen.getByText("1 / 3")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", {name: "Sau"}));
+  expect(await screen.findByText("答案5")).toBeTruthy();
+  expect(screen.queryByText("答案0")).toBeNull();
+  expect(api.mock.calls.some(([path]) => path === "/attempts?page=1&size=5")).toBe(true);
+  fireEvent.click(screen.getByRole("button", {name: "Sau"}));
+  expect(await screen.findByText("答案10")).toBeTruthy();
+  expect(screen.getByRole("button", {name: "Sau"}).disabled).toBe(true);
 });

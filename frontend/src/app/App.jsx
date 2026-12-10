@@ -4,6 +4,9 @@ import Icon from "../components/Icon.jsx";
 import Practice from "../features/dictation/components/Practice.jsx";
 import LessonPicker from "../features/dictation/components/LessonPicker.jsx";
 import DatasetSource from "../features/dictation/components/DatasetSource.jsx";
+import AuthDialog from "../features/auth/components/AuthDialog.jsx";
+import AccountPanel from "../features/auth/components/AccountPanel.jsx";
+import { useAuth } from "../features/auth/useAuth.js";
 
 const PAGE_SIZE = 6;
 
@@ -47,43 +50,57 @@ function Modal({ title, onClose, children }) {
   );
 }
 
-function History() {
-  const [items, setItems] = useState(null);
+const HISTORY_PAGE_SIZE = 5;
+
+function History({ user }) {
+  const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [page, setPage] = useState(0);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     const controller = new AbortController();
-    api("/attempts", { signal: controller.signal })
-      .then(setItems)
+    setLoading(true);
+    setError("");
+    api(`/attempts?page=${page}&size=${HISTORY_PAGE_SIZE}`, { signal: controller.signal })
+      .then((result) => {
+        if (controller.signal.aborted) return;
+        setData(result);
+        setLoading(false);
+      })
       .catch((failure) => {
-        if (failure.name !== "AbortError") setError(failure.message);
+        if (failure.name === "AbortError") return;
+        setError(failure.message);
+        setLoading(false);
       });
     return () => controller.abort();
-  }, []);
+  }, [page]);
+  const items = data?.items;
   return (
     <>
       <p className="dialog-description">
-        20 lượt gần nhất trong phiên trình duyệt này.
+        {user
+          ? `${data?.totalElements ?? "…"} lượt luyện của tài khoản, trên mọi thiết bị.`
+          : "20 lượt gần nhất trong phiên trình duyệt này. Đăng nhập để lưu lâu dài."}
       </p>
       {error && (
         <p className="error" role="alert">
           {error}
         </p>
       )}
-      {!items && !error && (
+      {!data && loading && !error && (
         <p className="dialog-message" role="status">
           Đang tải lịch sử…
         </p>
       )}
-      {items?.length === 0 && (
+      {data?.totalElements === 0 && (
         <div className="dialog-message">
           <Icon name="history" size={30} />
           <h3>Hành trình bắt đầu từ một câu.</h3>
           <p>Kiểm tra đáp án để lưu lượt luyện đầu tiên.</p>
         </div>
       )}
-      <div className="history-list">
-        {items?.slice(page * 4, page * 4 + 4).map((item) => (
+      <div className={`history-list ${loading ? "is-loading" : ""}`} aria-busy={loading}>
+        {items?.map((item) => (
           <article key={item.id}>
             <div>
               <p lang="zh-CN" title={item.submittedAnswer}>
@@ -98,23 +115,23 @@ function History() {
           </article>
         ))}
       </div>
-      {items?.length > 4 && (
+      {data?.totalPages > 1 && (
         <div className="dialog-pagination">
           <button
             type="button"
             className="secondary-button"
-            disabled={page === 0}
+            disabled={loading || page === 0}
             onClick={() => setPage(page - 1)}
           >
             Trước
           </button>
           <span>
-            {page + 1} / {Math.ceil(items.length / 4)}
+            {page + 1} / {data.totalPages}
           </span>
           <button
             type="button"
             className="secondary-button"
-            disabled={(page + 1) * 4 >= items.length}
+            disabled={loading || page + 1 >= data.totalPages}
             onClick={() => setPage(page + 1)}
           >
             Sau
@@ -157,8 +174,9 @@ function About() {
               <li>Chọn tốc độ 0.8x nếu bạn cần thêm thời gian.</li>
               <li>Bật bộ gõ tiếng Trung, nhập chữ Hán vào các ô.</li>
               <li>
-                Kiểm tra để xem chữ đúng màu xanh, chữ sai màu đỏ. Sửa và kiểm
-                tra lại, hoặc nhấn Hiện đáp án để đối chiếu.
+                Kiểm tra để xem chữ đúng màu xanh, chữ sai màu đỏ, vạch vàng ở
+                chỗ còn thiếu chữ. Sửa và kiểm tra lại, hoặc nhấn Hiện đáp án
+                để đối chiếu.
               </li>
             </ol>
             <p>
@@ -210,8 +228,8 @@ function About() {
               nhãn ngắn, vừa, dài chỉ thể hiện độ dài câu.
             </p>
             <p>
-              Lịch sử theo phiên trình duyệt, chưa có tài khoản hay đồng bộ
-              thiết bị.
+              Khi chưa đăng nhập, lịch sử chỉ theo phiên trình duyệt. Đăng nhập
+              để lưu lịch sử theo tài khoản và xem trên mọi thiết bị.
             </p>
           </>
         )}
@@ -224,13 +242,20 @@ export default function App() {
   const [view, setView] = useState(() => {
     let saved = {};
     try { saved = JSON.parse(sessionStorage.getItem("tingxie:hsk-filter")) || {}; } catch { /* Start with HSK 1 if storage is unavailable. */ }
+    const position = value => (Number.isInteger(value) && value >= 0 ? value : 0);
     return { band: ["short", "medium", "long"].includes(saved.band) ? saved.band : "",
       hskLevel: [1, 2, ""].includes(saved.hskLevel) ? saved.hskLevel : 1,
-      page: 0, data: null, selected: 0 };
+      page: position(saved.page), data: null, selected: position(saved.selected) };
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [modal, setModal] = useState(null);
+  const [authNotice, setAuthNotice] = useState(() =>
+    new URLSearchParams(window.location.search).get("auth_error")
+      ? "Đăng nhập Google chưa thành công. Hãy thử lại hoặc dùng email."
+      : "",
+  );
+  const auth = useAuth();
   const request = useRef(null);
   const retryTarget = useRef(null);
   const { band, hskLevel, page, data, selected } = view;
@@ -248,6 +273,10 @@ export default function App() {
         { signal: controller.signal },
       );
       if (controller.signal.aborted) return;
+      if (!result.items.length && nextPage > 0) {
+        // A remembered page can be past the end after the dataset changes: start the set again.
+        return load({ band: nextBand, hskLevel: nextLevel, page: 0 });
+      }
       setView({ band: nextBand, hskLevel: nextLevel, page: nextPage, data: result,
         selected: index === -1 ? Math.max(0, result.items.length - 1) : Math.min(index, Math.max(0, result.items.length - 1)) });
     } catch (failure) {
@@ -258,14 +287,22 @@ export default function App() {
   }
 
   useEffect(() => {
-    void load({ band, hskLevel, page: 0 });
+    void load({ band, hskLevel, page, index: selected });
     return () => request.current?.abort();
   }, []);
 
   useEffect(() => {
+    // Google sign-in returns to "/?auth_error=google" on failure; keep the message, drop the query string.
+    if (!new URLSearchParams(window.location.search).has("auth_error")) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("auth_error");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }, []);
+
+  useEffect(() => {
     if (!data) return;
-    try { sessionStorage.setItem("tingxie:hsk-filter", JSON.stringify({ band, hskLevel })); } catch { /* Browsing still works without storage. */ }
-  }, [data, band, hskLevel]);
+    try { sessionStorage.setItem("tingxie:hsk-filter", JSON.stringify({ band, hskLevel, page, selected })); } catch { /* Browsing still works without storage. */ }
+  }, [data, band, hskLevel, page, selected]);
 
   const lesson = data?.items[selected];
   const hasNext = selected < (data?.items.length || 0) - 1 || page < (data?.totalPages || 0) - 1;
@@ -323,9 +360,35 @@ export default function App() {
           >
             <Icon name="book" />
           </button>
+          {auth.user ? (
+            <button
+              type="button"
+              className={modal === "account" ? "nav-button account-button active" : "nav-button account-button"}
+              aria-label={`Tài khoản ${auth.user.displayName}`}
+              onClick={() => setModal("account")}
+            >
+              <Icon name="user" size={17} />
+              <span>{auth.user.displayName}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className={modal === "auth" ? "nav-button active" : "nav-button"}
+              aria-label="Đăng nhập"
+              disabled={!auth.ready}
+              onClick={() => setModal("auth")}
+            >
+              <Icon name="user" size={17} />
+              <span>Đăng nhập</span>
+            </button>
+          )}
         </nav>
       </header>
       <main className="focus-main">
+        {authNotice && <div className="navigation-error" role="alert">
+          <span>{authNotice}</span>
+          <button type="button" onClick={() => setAuthNotice("")}>Đóng</button>
+        </div>}
         {data && error && <div className="navigation-error" role="alert">
           <span>{error}</span>
           <button type="button" onClick={() => void load(retryTarget.current ?? { band, hskLevel, page, index: selected })}>Thử lại</button>
@@ -412,6 +475,8 @@ export default function App() {
               lessons: "Chọn câu luyện",
               history: "Lịch sử luyện tập",
               about: "Luyện theo nhịp của bạn",
+              auth: "Tài khoản Tīngxiě",
+              account: "Tài khoản",
             }[modal]
           }
           onClose={() => setModal(null)}
@@ -434,7 +499,26 @@ export default function App() {
               }}
             />
           ) : modal === "history" ? (
-            <History />
+            <History user={auth.user} />
+          ) : modal === "auth" ? (
+            <AuthDialog
+              googleEnabled={auth.googleEnabled}
+              onSignedIn={(session) => {
+                auth.signedIn(session);
+                setAuthNotice("");
+                setModal(null);
+              }}
+            />
+          ) : modal === "account" ? (
+            auth.user && (
+              <AccountPanel
+                user={auth.user}
+                onLogout={async () => {
+                  await auth.logout();
+                  setModal(null);
+                }}
+              />
+            )
           ) : (
             <About />
           )}

@@ -14,4 +14,5 @@ public class CatalogResponse {
     String hskVersion;
     List<HskLevelResponse> hskLevels;
     String transcriptOrigin;
+    List<BandCountResponse> bandCounts;
 }
