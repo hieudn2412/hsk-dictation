@@ -719,6 +719,24 @@ button {
   padding: 0 32px 8px;
   min-width: 0;
 }
+/* Position in the current set, drawn as a thin cinnabar stroke along the top of the footer. */
+.progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-track i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 250ms ease-out;
+}
 .keyboard-shortcuts {
   display: flex;
   align-items: center;
@@ -875,6 +893,40 @@ kbd {
   padding: 14px;
   color: var(--secondary);
   text-align: left;
+}
+.lesson-tile {
+  position: relative;
+}
+.lesson-tile > .tile-han {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-family: var(--font-han);
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.lesson-tile > .tile-status {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 550;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+}
+.lesson-tile.is-correct .tile-status {
+  color: var(--correct);
+}
+.lesson-tile.is-tried .tile-status {
+  color: var(--missing);
+}
+.progress-note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted);
 }
 .lesson-tile.current {
   border-color: color-mix(in srgb, var(--accent) 50%, transparent);

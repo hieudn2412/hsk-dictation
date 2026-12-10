@@ -280,3 +280,21 @@ it("pages account history from the server", async () => {
   expect(await screen.findByText("答案10")).toBeTruthy();
   expect(screen.getByRole("button", {name: "Sau"}).disabled).toBe(true);
 });
+
+it("marks lessons in the picker from recent attempts and says when only recent ones count", async () => {
+  const attempt = (lessonId, correct) => ({ id: lessonId + correct, lessonId, submittedAnswer: "你好",
+    score: correct ? 100 : 40, correct, createdAt: "2026-01-01T00:00:00Z" });
+  api.mockImplementation(async path => path.startsWith("/attempts")
+    ? { items: [attempt("HSK3_L1_TEST_Q02_T01", false), attempt("HSK3_L1_TEST_Q01_T01", false),
+        attempt("HSK3_L1_TEST_Q01_T01", true)], totalElements: 75, totalPages: 2, page: 0, size: 50 }
+    : browse(path));
+  render(<App />);
+  await screen.findByRole("textbox");
+  await openPicker();
+  expect(api.mock.calls.some(([path]) => path === "/attempts?page=0&size=50")).toBe(true);
+  // Any correct attempt marks the lesson done, even when a later one was wrong.
+  expect(await screen.findByRole("button", {name: /HSK 1 · Câu 01.*Đã đúng/})).toBeTruthy();
+  expect(screen.getByRole("button", {name: /HSK 1 · Câu 02.*Đã thử/})).toBeTruthy();
+  expect(screen.getByRole("button", {name: /HSK 1 · Câu 03/}).textContent).not.toMatch(/Đã (đúng|thử)/);
+  expect(screen.getByText(/dựa trên 50 lượt luyện gần nhất/)).toBeTruthy();
+});

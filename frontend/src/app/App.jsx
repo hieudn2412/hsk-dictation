@@ -432,6 +432,15 @@ export default function App() {
         )}
       </main>
       <footer className="app-footer">
+        {data && data.totalElements > 0 && (
+          <div className="progress-track" aria-hidden="true">
+            <i
+              style={{
+                width: `${((page * PAGE_SIZE + selected + 1) / data.totalElements) * 100}%`,
+              }}
+            />
+          </div>
+        )}
         <div className="keyboard-shortcuts">
           <span>
             <kbd>Tab</kbd> nghe lại

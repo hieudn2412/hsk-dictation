@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/index.js";
 
+// Lesson status comes from the latest attempts only; the history endpoint caps a page at 50.
+const PROGRESS_WINDOW = 50;
 const bands = [
   { value: "", label: "Tất cả" },
   { value: "short", label: "Ngắn" },
@@ -24,6 +26,7 @@ export default function LessonPicker({
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [progress, setProgress] = useState(null);
   useEffect(() => {
     const controller = new AbortController();
     api("/catalog", { signal: controller.signal }).then(result => {
@@ -31,6 +34,23 @@ export default function LessonPicker({
     }).catch(failure => {
       if (!controller.signal.aborted) setCatalogError(failure.message);
     });
+    return () => controller.abort();
+  }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    api(`/attempts?page=0&size=${PROGRESS_WINDOW}`, { signal: controller.signal })
+      .then((result) => {
+        if (controller.signal.aborted) return;
+        // Newest first: a lesson counts as done once any recent attempt was correct.
+        const status = {};
+        for (const attempt of result?.items ?? []) {
+          if (attempt.correct) status[attempt.lessonId] = "correct";
+          else status[attempt.lessonId] ??= "tried";
+        }
+        setProgress({ status, total: result?.totalElements ?? 0 });
+      })
+      // Marks are a hint only; the picker works without them.
+      .catch(() => {});
     return () => controller.abort();
   }, []);
   useEffect(() => {
@@ -110,28 +130,43 @@ export default function LessonPicker({
         </p>
       ) : data?.items.length ? (
         <div className="lesson-grid">
-          {data.items.map((item, index) => (
-            <button
-              key={item.id}
-              className={
-                item.id === activeId ? "lesson-tile current" : "lesson-tile"
-              }
-              aria-pressed={item.id === activeId}
-              onClick={() => onChoose({ page, band, hskLevel, index, data })}
-            >
-              <span>
-                HSK {item.hskLevel} · Câu {String(page * pageSize + index + 1).padStart(2, "0")}
-              </span>
-              <strong>{item.characterCount} chữ</strong>
-              <small>
-                {item.durationSeconds.toFixed(1)} giây ·{" "}
-                {{ short: "Ngắn", medium: "Vừa", long: "Dài" }[item.lengthBand]}
-              </small>
-            </button>
-          ))}
+          {data.items.map((item, index) => {
+            const position = page * pageSize + index + 1;
+            const status = progress?.status[item.id];
+            return (
+              <button
+                key={item.id}
+                className={`lesson-tile${item.id === activeId ? " current" : ""}${status ? ` is-${status}` : ""}`}
+                aria-pressed={item.id === activeId}
+                onClick={() => onChoose({ page, band, hskLevel, index, data })}
+              >
+                <span className="tile-han" lang="zh-CN" aria-hidden="true">
+                  第{position}句
+                </span>
+                <span>
+                  HSK {item.hskLevel} · Câu {String(position).padStart(2, "0")}
+                </span>
+                <strong>{item.characterCount} chữ</strong>
+                <small>
+                  {item.durationSeconds.toFixed(1)} giây ·{" "}
+                  {{ short: "Ngắn", medium: "Vừa", long: "Dài" }[item.lengthBand]}
+                </small>
+                {status && (
+                  <em className="tile-status">
+                    {status === "correct" ? "Đã đúng" : "Đã thử"}
+                  </em>
+                )}
+              </button>
+            );
+          })}
         </div>
       ) : (
         <p className="dialog-message">Chưa có câu trong nhóm này.</p>
+      )}
+      {progress?.total > PROGRESS_WINDOW && (
+        <p className="progress-note">
+          Đánh dấu “Đã đúng / Đã thử” dựa trên {PROGRESS_WINDOW} lượt luyện gần nhất.
+        </p>
       )}
       <div className="dialog-pagination">
         <button
